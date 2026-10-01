@@ -10,7 +10,7 @@ import Link from 'next/link';
 // always visible. No floating pill, no glass, no hide-on-scroll.
 
 const navLinks = [
-  { label: 'Work', href: '/#work' },
+  { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/#contact' },

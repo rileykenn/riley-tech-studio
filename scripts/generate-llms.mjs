@@ -52,6 +52,7 @@ const header = [
   `- [Home](${SITE_URL}/)`,
   `- [About](${SITE_URL}/about)`,
   `- [Blog](${SITE_URL}/blog)`,
+  `- [Our Work — case studies](${SITE_URL}/work)`,
   `- [Contact](${SITE_URL}/#contact)`,
 ].join('\n');
 

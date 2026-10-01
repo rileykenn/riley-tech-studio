@@ -393,7 +393,7 @@ export default function ClientLogoGrid() {
             {...(client.review ? { 'data-review-key': key } : {})}
           >
             <Link
-              href="/#work"
+              href="/work"
               style={{
                 display: 'flex',
                 alignItems: 'center',

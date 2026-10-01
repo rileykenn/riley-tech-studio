@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Canvas } from '@react-three/fiber';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
@@ -166,6 +166,37 @@ export default function CourseMapEmbed({
   const [selectedHole, setSelectedHole] = useState<number | null>(null);
   const [coarsePointer, setCoarsePointer] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  // dev-only size readout (add ?mapdebug=1 to the URL) for chasing the
+  // "viewer too narrow on first load" bug across machines
+  const debugState = useRef<{ size: { width: number; height: number }; frameloop: string; gl: { domElement: HTMLCanvasElement } } | null>(null);
+  const [debugText, setDebugText] = useState<string | null>(null);
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return;
+    if (!new URLSearchParams(window.location.search).has('mapdebug')) return;
+    const id = window.setInterval(() => {
+      const st = debugState.current;
+      const canvas = st?.gl.domElement ?? null;
+      const wrap = canvas?.parentElement ?? null;
+      const core = wrap?.closest('.card-core') as HTMLElement | null;
+      const shell = core?.parentElement ?? null;
+      const w = (el: Element | null) => (el ? Math.round(el.getBoundingClientRect().width) : '-');
+      const line = [
+        `win ${window.innerWidth}`,
+        `shell ${w(shell)}`,
+        `core ${w(core)}`,
+        `wrap ${w(wrap)}`,
+        `canvasRect ${w(canvas)}`,
+        `canvasAttr ${canvas?.width ?? '-'}`,
+        `canvasStyle ${canvas?.style.width || '-'}`,
+        `storeSize ${st ? Math.round(st.size.width) : 'no-gl-yet'}`,
+        `frameloop ${st?.frameloop ?? '-'}`,
+        `sceneReady ${sceneReady}`,
+      ].join(' | ');
+      setDebugText(line);
+      console.log('[mapdebug]', line);
+    }, 700);
+    return () => window.clearInterval(id);
+  }, [sceneReady]);
   // the "click here" nudge on hole 1 lives until the visitor opens any hole
   const [hasOpenedHole, setHasOpenedHole] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -177,6 +208,15 @@ export default function CourseMapEmbed({
 
   useEffect(() => {
     setCoarsePointer(window.matchMedia('(pointer: coarse)').matches);
+  }, []);
+
+  // r3f's measurement library listens to window resize and re-measures on
+  // it — a manual window drag is the known cure for its missed initial
+  // measurement, so fire that same signal ourselves shortly after mount.
+  useEffect(() => {
+    const kick = () => window.dispatchEvent(new Event('resize'));
+    const timers = [300, 1000, 2500].map((ms) => window.setTimeout(kick, ms));
+    return () => timers.forEach((t) => window.clearTimeout(t));
   }, []);
 
   const holeView = selectedHole !== null ? (defaultHoleViews[String(selectedHole)] ?? null) : null;
@@ -195,7 +235,7 @@ export default function CourseMapEmbed({
     <div>
       <div
         className="relative overflow-hidden"
-        style={{ height, borderRadius: 'inherit' }}
+        style={{ width: '100%', minWidth: 0, height, borderRadius: 'inherit' }}
         onClick={() => {
           // clicking anywhere outside the panel (tee buttons stop propagation)
           // closes it and flies the camera back to the default view
@@ -206,6 +246,50 @@ export default function CourseMapEmbed({
           camera={{ position: initialPosition, fov: defaultLens.fov }}
           dpr={[1, 1.5]}
           frameloop={active ? 'always' : 'never'}
+          onCreated={(state) => {
+            // r3f's bundled measurement (react-use-measure) can deliver a
+            // stale/initial size and never correct it until a window resize.
+            // Instead of trusting it, continuously reconcile the store's
+            // size against the real container: a ResizeObserver for instant
+            // reaction plus a slow interval that wins any fight with stale
+            // re-applies from the library. Both stop when the canvas leaves
+            // the document.
+            debugState.current = state;
+            const wrap = state.gl.domElement.parentElement;
+            if (!wrap) return;
+            const reconcile = () => {
+              if (!wrap.isConnected) {
+                ro.disconnect();
+                window.clearInterval(iv);
+                return;
+              }
+              const { width, height } = wrap.getBoundingClientRect();
+              const canvasW = state.gl.domElement.clientWidth;
+              if (
+                width > 1 &&
+                height > 1 &&
+                (Math.abs(width - state.size.width) > 1 ||
+                  Math.abs(height - state.size.height) > 1 ||
+                  Math.abs(width - canvasW) > 1)
+              ) {
+                // write the renderer + camera directly (not just the store)
+                // and force a frame, so this holds even while the frame loop
+                // is idle before the hero scrolls into view
+                state.gl.setSize(width, height, true);
+                const cam = state.camera as { aspect?: number; updateProjectionMatrix?: () => void };
+                if (typeof cam.aspect === 'number') {
+                  cam.aspect = width / height;
+                  cam.updateProjectionMatrix?.();
+                }
+                state.setSize(width, height);
+                state.invalidate();
+              }
+            };
+            const ro = new ResizeObserver(reconcile);
+            ro.observe(wrap);
+            const iv = window.setInterval(reconcile, 600);
+            reconcile();
+          }}
         >
           <Suspense fallback={null}>
             <MapScene
@@ -261,6 +345,25 @@ export default function CourseMapEmbed({
           )}
         </AnimatePresence>
 
+        {debugText && (
+          <div
+            style={{
+              position: 'fixed',
+              left: 8,
+              bottom: 8,
+              zIndex: 9999,
+              background: '#0a1628',
+              color: '#7CFF9B',
+              font: '12px/1.5 ui-monospace, Menlo, monospace',
+              padding: '8px 10px',
+              borderRadius: 6,
+              maxWidth: '96vw',
+              whiteSpace: 'pre-wrap',
+            }}
+          >
+            {debugText}
+          </div>
+        )}
         <div className="pointer-events-none absolute inset-0 z-20">
           <AnimatePresence>
             {selectedHole !== null && (

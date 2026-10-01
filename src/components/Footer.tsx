@@ -3,12 +3,14 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 
-const footerLinks = [
+type FooterLink = { label: string; href: string; external?: boolean };
+
+const footerLinks: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Company',
     links: [
       { label: 'About', href: '/about' },
-      { label: 'Work', href: '/#work' },
+      { label: 'Work', href: '/work' },
       { label: 'Blog', href: '/blog' },
       { label: 'Process', href: '/about#how-it-works' },
       { label: 'Contact', href: '/#contact' },
@@ -19,6 +21,16 @@ const footerLinks = [
     links: [
       { label: '0499 545 069', href: 'tel:+61499545069' },
       { label: 'contactrileykennedy@gmail.com', href: 'mailto:contactrileykennedy@gmail.com' },
+      {
+        label: '22 Swan Avenue, Cudmirrah NSW 2540, Australia',
+        href: 'https://www.google.com/maps/search/?api=1&query=22+Swan+Avenue+Cudmirrah+NSW+2540',
+        external: true,
+      },
+      {
+        label: 'Facebook',
+        href: 'https://www.facebook.com/people/Riley-Tech-Studio/61587605182661/',
+        external: true,
+      },
     ],
   },
 ];
@@ -107,6 +119,7 @@ export default function Footer() {
                   <a
                     key={link.label}
                     href={link.href}
+                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     style={{
                       fontSize: '0.875rem',
                       color: 'var(--color-foreground-subtle)',
@@ -147,7 +160,7 @@ export default function Footer() {
               color: 'var(--color-foreground-subtle)',
             }}
           >
-            &copy; {new Date().getFullYear()} Riley Tech Studio. All rights reserved.
+            &copy; {new Date().getFullYear()} Riley Tech Studio. All rights reserved. ABN 82 944 887 387
           </span>
 
           <span

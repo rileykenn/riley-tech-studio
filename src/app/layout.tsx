@@ -85,8 +85,12 @@ const localBusinessSchema = {
   "telephone": "+61499545069",
   "email": "contactrileykennedy@gmail.com",
   "priceRange": "$$",
+  "taxID": "82 944 887 387",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "22 Swan Avenue",
+    "addressLocality": "Cudmirrah",
+    "postalCode": "2540",
     "addressRegion": "NSW",
     "addressCountry": "AU",
   },
@@ -109,7 +113,7 @@ const localBusinessSchema = {
     "geoRadius": "100000",
   },
   "sameAs": [
-    "https://www.facebook.com/rileytechstudio",
+    "https://www.facebook.com/people/Riley-Tech-Studio/61587605182661/",
     "https://www.instagram.com/rileytechstudio",
     "https://www.tiktok.com/@rileytechstudio",
   ],

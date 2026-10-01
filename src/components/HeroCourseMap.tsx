@@ -93,7 +93,7 @@ export default function HeroCourseMap() {
           <p className="hero-map-heading-title">
             Sussex Inlet <em>Golf Club</em>
           </p>
-          <Link href="/#sigc" className="hero-map-heading-link">
+          <Link href="/work#sigc" className="hero-map-heading-link">
             See the full case study
           </Link>
         </div>

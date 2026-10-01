@@ -232,6 +232,10 @@ p {
 
 .hero-visual {
   position: relative;
+  /* grid item must take the column's width, never its content's (the 3D
+     canvas reports a 300px intrinsic size before it's measured) */
+  min-width: 0;
+  width: 100%;
 }
 .hero-card-caption {
   margin-top: 0.875rem;
@@ -243,6 +247,7 @@ p {
    the case-study viewer, hero-sized. The title bar wears the club's own
    brand (navy, gold, Cormorant) so the viewer reads as their product. */
 .hero-map-shell {
+  width: 100%;
   max-width: 640px;
   /* the hero keeps the exact framing Riley signed off on before the
      site-wide sweep: fairway-tinted border on the softer shell wash */
@@ -943,5 +948,130 @@ p {
   }
   .stash-aside {
     grid-column: auto;
+  }
+}
+
+/* ── "Wanna see more?" teaser band: compact CTA over drifting rows of
+   landscape screenshot-placeholder tiles (rows alternate direction) ── */
+.wsm-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-background);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: clamp(3.25rem, 6vw, 4.5rem) 0;
+}
+.wsm-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.875rem;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.wsm-row {
+  overflow: hidden;
+}
+.wsm-track {
+  display: flex;
+  width: max-content;
+  animation: wsm-marquee 52s linear infinite;
+}
+.wsm-row:nth-child(2) .wsm-track {
+  animation-duration: 44s;
+}
+.wsm-row:nth-child(3) .wsm-track {
+  animation-duration: 62s;
+}
+.wsm-row-right .wsm-track {
+  animation-direction: reverse;
+}
+.wsm-set {
+  display: flex;
+  gap: 0.875rem;
+  padding-right: 0.875rem;
+}
+.wsm-tile {
+  position: relative;
+  width: 180px;
+  height: 110px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+}
+.wsm-tile-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: var(--color-muted-bg);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.wsm-tile-bar::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-border);
+  box-shadow: 7px 0 0 var(--color-border), 14px 0 0 var(--color-border);
+}
+.wsm-tile-shot {
+  position: absolute;
+  inset: 14px 0 0 0;
+  width: 100%;
+  height: calc(100% - 14px);
+  object-fit: cover;
+  object-position: top;
+}
+.wsm-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 90% at 50% 50%,
+    var(--color-background) 28%,
+    rgba(247, 246, 242, 0.72) 55%,
+    rgba(247, 246, 242, 0) 82%
+  );
+  pointer-events: none;
+}
+.wsm-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.wsm-heading {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75rem;
+}
+.wsm-copy {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-foreground-muted);
+  max-width: 48ch;
+  margin: 0 auto 1.5rem;
+}
+.wsm-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@keyframes wsm-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wsm-track {
+    animation: none;
   }
 }
