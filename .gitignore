@@ -45,3 +45,6 @@ next-env.d.ts
 
 # claude local settings
 .claude/settings.local.json
+
+# full-page captures for the landing page preview tool (scripts/lp-capture.mjs)
+/lp-captures/

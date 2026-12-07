@@ -1,0 +1,193 @@
+/* "Why me?" (Compare.tsx). Every class here starts with tier- so nothing collides with ads.css. */
+@layer components {
+  /* Set out like a pricing page. A typical agency is the plain tier: an
+     outlined card on the paper, grey words, X marks. Working with me is the
+     featured tier: a night card with blue ticks that stands a little taller,
+     with the call to action at its foot. --tier-pad is a card's inner space;
+     --tier-lift is how far the featured card reaches past its neighbour, above
+     and below. */
+  .tier-group {
+    --tier-pad: 22px;
+    --tier-pad-x: 20px;
+    --tier-lift: 0px;
+    display: grid;
+    gap: 14px;
+    /* Stacked, the cards keep to a centred column under the centred heading. */
+    max-width: 560px;
+    margin: 36px auto 0;
+  }
+  /* Less space at the foot: the last row brings its own. */
+  .tier {
+    padding: var(--tier-pad) var(--tier-pad-x) calc(var(--tier-pad) - 13px);
+  }
+  /* An outline rather than a fill, like the basic plan on a pricing page. Beside
+     the featured card it keeps an empty foot where that card has its buttons,
+     and inside an outline that reads as space, not as a missing button. */
+  .tier-usual {
+    border: 1px solid var(--color-rule);
+    color: var(--color-ink-3);
+  }
+  .tier-mine {
+    background: var(--color-night);
+    color: var(--color-on-night);
+    box-shadow: 0 30px 50px -34px rgb(12 14 13 / 0.6);
+  }
+
+  /* The tier's name sits where a pricing card would show its price. */
+  .tier-head {
+    display: flex;
+    /* The R mark line follows the name in the page but shows above it, and the
+       name keeps to the foot of the head, so both names share a line. */
+    flex-direction: column-reverse;
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+  .tier-name {
+    font-size: clamp(1.7rem, 8vw, 2.1rem);
+  }
+  .tier-usual .tier-name {
+    font-weight: 750;
+    color: var(--color-ink-2);
+  }
+  .tier-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-on-night-2);
+  }
+  .tier-logo {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--color-on-night);
+  }
+
+  /* One point per row, with a hairline above each so the eye can follow a row across. */
+  .tier-list li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding-block: 13px;
+    border-top: 1px solid rgb(12 14 13 / 0.1);
+    font-size: 0.95rem;
+    /* One line height on both cards, so the words in a row share a baseline. */
+    line-height: 1.4rem;
+    /* A point that runs to two lines splits evenly instead of leaving a word or two on the second. */
+    text-wrap: balance;
+  }
+  .tier-mine .tier-list li {
+    border-top-color: var(--color-rule-night);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+  .tier-mark {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+  }
+  .tier-mine .tier-mark {
+    background: var(--color-blue);
+    color: var(--color-on-blue);
+  }
+
+  /* Phones already have the call and quote buttons pinned to the bottom of the screen. */
+  .tier-foot {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .tier-group {
+      --tier-pad: 28px;
+      --tier-pad-x: 26px;
+      --tier-lift: 16px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: start;
+      /* No gap between rows: each row brings its own space, and a gap here would
+         also open up between the rows inside the cards. */
+      gap: 0 16px;
+      max-width: 1040px;
+      margin: calc(52px + var(--tier-lift)) auto var(--tier-lift);
+    }
+    /* "With me" comes first in the page (phones show it first); side by side it
+       takes the right-hand column, like the featured plan on a pricing page. */
+    .tier {
+      grid-row: 1;
+    }
+    .tier-usual {
+      grid-column: 1;
+    }
+    .tier-mine {
+      grid-column: 2;
+    }
+    /* The featured tier stands a little taller than its neighbour, above and below. */
+    .tier-mine {
+      margin-block: calc(var(--tier-lift) * -1);
+      padding-top: calc(var(--tier-pad) + var(--tier-lift));
+      padding-bottom: calc(var(--tier-pad) - 10px + var(--tier-lift));
+      box-shadow:
+        0 50px 80px -44px rgb(12 14 13 / 0.6),
+        0 18px 30px -22px rgb(12 14 13 / 0.4);
+    }
+    .tier-name {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+    }
+    .tier-foot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding-top: 24px;
+    }
+    .tier-cta {
+      width: 100%;
+    }
+    .tier-foot .call-link {
+      min-height: 44px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .tier-group {
+      --tier-pad: 32px;
+      --tier-pad-x: 34px;
+      --tier-lift: 22px;
+    }
+  }
+
+  /* Better where the browser can: both cards take their rows from the shared
+     grid, so every point sits level with the one it is compared with. */
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 768px) {
+      .tier-group {
+        grid-template-rows: auto repeat(var(--tier-rows), auto) auto;
+        align-items: stretch;
+      }
+      .tier,
+      .tier-list {
+        display: grid;
+        grid-template-rows: subgrid;
+      }
+      /* Both cards run the full height, like tiers on a pricing page. The plain
+         one has nothing in the last row, where the featured one has its buttons. */
+      .tier {
+        grid-row: 1 / -1;
+      }
+      .tier-list {
+        grid-row: span var(--tier-rows);
+      }
+    }
+  }
+
+  /* Windows High Contrast drops the fills and shadows, so the featured card keeps an edge and each tick its square. */
+  @media (forced-colors: active) {
+    .tier-mine,
+    .tier-mine .tier-mark {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+}

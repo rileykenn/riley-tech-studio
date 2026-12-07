@@ -1,0 +1,80 @@
+{
+  "dna": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 3808,
+    "phone": 0
+  },
+  "damo": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "stonegrill": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "barnhouse": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "sigc": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 3787,
+    "phone": 0
+  },
+  "ecpc": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "landtosea": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "luxkeychains": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "jbs": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4158,
+    "phone": 0
+  },
+  "restore": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "zampa": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "inclusive": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  },
+  "panini": {
+    "tile": 0,
+    "pageStart": 0,
+    "pageEnd": 4300,
+    "phone": 0
+  }
+}

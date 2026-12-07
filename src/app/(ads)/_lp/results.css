@@ -1,0 +1,300 @@
+/* "Doesn't just look good." (Transformation.tsx). Every class here starts with res- so nothing collides with ads.css. */
+@layer components {
+  /* On the page's own paper, like the sections around it, with a hairline above. */
+  .res {
+    --res-line: var(--color-rule);
+    /* The heading row and the stage share columns, so the intro lines up with the results under it. */
+    --res-cols: minmax(0, 1.4fr) minmax(0, 1fr);
+    --res-gap: clamp(48px, 5.4vw, 88px);
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(56px, 9vw, 88px);
+  }
+
+  .res-head {
+    display: grid;
+    gap: 20px;
+  }
+  .res-stage {
+    display: grid;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  /* ------------------------------------------------ the site, on two screens */
+  .res-devices {
+    position: relative;
+    container-type: inline-size;
+    /* Phones and tablets: room under the site for the phone frame that hangs below it. */
+    margin-bottom: 7%;
+  }
+  /* The shared browser frame and its shadow; a block, as here the frame is a link. */
+  .res .browser {
+    display: block;
+  }
+  /* Phones and tablets: the site stops short of the right edge, and the phone over its
+     corner ends exactly where the results under it end. Everything is sized from the
+     width the two share (cqi), so the frames and their corners keep their proportions. */
+  .res-devices > .browser {
+    margin-right: 6cqi;
+  }
+  .res .res-phone {
+    position: absolute;
+    right: 0;
+    bottom: -7cqi;
+    width: 24cqi;
+    padding: 1.2cqi;
+    border-radius: 4.4cqi;
+    pointer-events: none;
+    box-shadow:
+      0 0 0 1px rgb(12 14 13 / 0.14),
+      0 3cqi 6cqi -1.5cqi rgb(12 14 13 / 0.5);
+  }
+  .res .res-phone img {
+    border-radius: 3.3cqi;
+  }
+
+  /* --------------------------------------------------------- the four results */
+  .res-results {
+    display: flex;
+    flex-direction: column;
+  }
+  .res-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--res-line);
+    border-left: 1px solid var(--res-line);
+  }
+  .res-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 14px 18px;
+    border-right: 1px solid var(--res-line);
+    border-bottom: 1px solid var(--res-line);
+    background: rgb(255 255 255 / 0.55);
+  }
+  .res-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 18px;
+    color: var(--color-blue-ink);
+    background: rgb(0 84 251 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(0 84 251 / 0.32);
+  }
+  .res-fig {
+    font-size: clamp(2.5rem, 11vw, 3.4rem);
+    line-height: 0.9;
+    /* Blue as words on paper: large figures stay easy to read (5.2:1). */
+    color: var(--color-blue-ink);
+  }
+  /* Every digit the same width while it runs, so the % sign holds still instead of
+     jittering as narrow and wide digits swap. */
+  .res-run {
+    display: inline-grid;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-run > span {
+    grid-area: 1 / 1;
+  }
+  .res-run-size {
+    visibility: hidden;
+  }
+  /* A figure still to come: a frame the size of a figure, marked at its corners and
+     lightly hatched, so the panel keeps its shape and reads as kept for a number. */
+  .res-slot {
+    --res-mark: rgb(0 84 251 / 0.85);
+    display: block;
+    width: 2.3em;
+    height: 0.74em;
+    margin-block: 0.08em;
+    background:
+      linear-gradient(var(--res-mark) 0 0) 0 0 / 0.2em 2px no-repeat,
+      linear-gradient(var(--res-mark) 0 0) 0 0 / 2px 0.2em no-repeat,
+      linear-gradient(var(--res-mark) 0 0) 100% 0 / 0.2em 2px no-repeat,
+      linear-gradient(var(--res-mark) 0 0) 100% 0 / 2px 0.2em no-repeat,
+      linear-gradient(var(--res-mark) 0 0) 0 100% / 0.2em 2px no-repeat,
+      linear-gradient(var(--res-mark) 0 0) 0 100% / 2px 0.2em no-repeat,
+      linear-gradient(var(--res-mark) 0 0) 100% 100% / 0.2em 2px no-repeat,
+      linear-gradient(var(--res-mark) 0 0) 100% 100% / 2px 0.2em no-repeat,
+      repeating-linear-gradient(-45deg, rgb(0 84 251 / 0.18) 0 1px, transparent 1px 6px);
+  }
+  .res-label {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  /* ------------------------------------------- tablets: the results in a row */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    /* Less room top and bottom and a slightly smaller site, so a tablet held upright
+       shows the whole section on one screen. */
+    .res {
+      padding-block: 56px;
+    }
+    .res-devices {
+      margin-bottom: 5%;
+    }
+    .res-devices > .browser {
+      margin-right: 10cqi;
+    }
+    .res .res-phone {
+      bottom: -6cqi;
+      width: 21cqi;
+    }
+    .res-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .res-fig {
+      font-size: clamp(2.4rem, 5.6vw, 3.2rem);
+    }
+  }
+
+  /* ------------------------------------------------- desktop: one screen tall */
+  @media (min-width: 1024px) {
+    .res {
+      padding-block: clamp(48px, 8.5dvh, 104px);
+      /* The tallest the site's window can be while the whole section still fits on
+         one screen: the screen, less the header, this padding, the heading row and
+         the browser's bar. */
+      --res-view-max: calc(78dvh - 201px);
+    }
+    .res-head {
+      grid-template-columns: var(--res-cols);
+      column-gap: var(--res-gap);
+      align-items: end;
+    }
+    .res-stage {
+      grid-template-columns: var(--res-cols);
+      column-gap: var(--res-gap);
+      margin-top: clamp(28px, 5dvh, 56px);
+    }
+    /* The site fills the height of its row. Where the results beside it run taller,
+       its window shows a little more of the page, so the two always end on one line. */
+    .res-devices {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      /* Very short screens: past a 2:1 window, the site gets narrower instead. */
+      max-width: calc(var(--res-view-max) * 2);
+    }
+    .res-devices > .browser {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      margin-right: 0;
+    }
+    .res-devices .browser-bar {
+      flex: none;
+    }
+    /* 16:10 where there is room. Short laptop screens get a wider, shorter window, the
+       shape of their own browser, so the site keeps the full width of its column and
+       the section still fits on one screen. */
+    .res-devices .browser-view {
+      flex: 1 0 auto;
+      aspect-ratio: auto;
+      height: min(62.5cqi, var(--res-view-max));
+    }
+    /* The phone keeps in proportion with the window: a fifth of its width, less on a
+       short, wide window. Its frame, corners and overhang are all set from its width. */
+    .res .res-phone {
+      --res-phone: min(20cqi, var(--res-view-max) * 0.3);
+      right: calc(var(--res-phone) * -0.225);
+      bottom: calc(var(--res-phone) * -0.275);
+      width: var(--res-phone);
+      padding: calc(var(--res-phone) * 0.06);
+      border-radius: calc(var(--res-phone) * 0.22);
+    }
+    .res .res-phone img {
+      border-radius: calc(var(--res-phone) * 0.165);
+    }
+    .res-item {
+      padding: 18px 22px 20px;
+    }
+    .res-icon {
+      margin-bottom: 14px;
+    }
+    /* The figure and its words sit at the foot of each panel, the icon at the top.
+       Two lines are kept for the words, so the figures line up across a row. */
+    .res-fig {
+      margin-top: auto;
+      font-size: clamp(2.4rem, min(4.3vw, 7.4dvh), 4.3rem);
+    }
+    .res-label {
+      min-height: 2lh;
+      font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+    }
+    /* Better where the browser can: the two panels in a row share their lines, so
+       the figures line up even when one panel's words run to three lines. Spare
+       height goes between the icon and the figure. */
+    @supports (grid-template-rows: subgrid) {
+      .res-grid {
+        grid-template-rows: repeat(2, auto 1fr auto auto);
+      }
+      .res-item {
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        align-items: start;
+      }
+      .res-icon {
+        margin-bottom: 0;
+      }
+      .res-fig {
+        grid-row: 3;
+        align-self: end;
+        margin-top: 14px;
+      }
+      .res-label {
+        grid-row: 4;
+        min-height: 0;
+      }
+    }
+  }
+  /* Short laptop screens: tighter panels, so the results never make the section taller than the site beside them. */
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .res-item {
+      padding: 14px 18px 16px;
+    }
+    .res-icon {
+      width: 32px;
+      height: 32px;
+    }
+  }
+  /* Small laptops and tablets held sideways: the results get a bigger share of the
+     width, so their words wrap less, and the phone reaches less far into the gap. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .res {
+      --res-cols: minmax(0, 1.2fr) minmax(0, 1fr);
+      --res-gap: 48px;
+    }
+    .res-item {
+      padding-inline: 16px;
+    }
+    .res .res-phone {
+      right: calc(var(--res-phone) * -0.15);
+    }
+  }
+
+  /* Paper: always the real figure, never one caught part way through running up. */
+  @media print {
+    .res-run-size {
+      visibility: visible;
+    }
+    .res-run > span + span {
+      visibility: hidden;
+    }
+  }
+  /* Windows High Contrast drops the drawn corners and hatching, so the empty slot gets a plain edge. */
+  @media (forced-colors: active) {
+    .res-slot {
+      outline: 2px dashed CanvasText;
+      outline-offset: -2px;
+    }
+  }
+}

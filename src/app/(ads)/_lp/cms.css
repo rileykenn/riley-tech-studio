@@ -1,0 +1,1020 @@
+/* "Make changes. Anytime." (ContentSection.tsx). Every class here starts with cms- so nothing collides with ads.css. */
+@layer components {
+  /* ------------------------------------------------ the section's head */
+  /* The heading is set larger than the other section headings so it fills the
+     width. Phones and tablets get it on two short lines. Desktops get it on one
+     line with the line about the editor beside it, and a little less room above,
+     so the whole editor below is in view with the heading. */
+  .cms-head {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .cms-title.h2 {
+    font-size: clamp(3rem, 14vw, 6rem);
+    line-height: 0.92;
+  }
+  @media (min-width: 1024px) {
+    .cms-section.section {
+      padding-top: clamp(56px, 6.5vw, 96px);
+    }
+    .cms-head {
+      grid-template-columns: auto minmax(13rem, 1fr);
+      align-items: end;
+      column-gap: clamp(2rem, 4vw, 4rem);
+    }
+    .cms-title.h2 {
+      font-size: clamp(4.25rem, 6.8vw, 6.6rem);
+    }
+    .cms-title .cms-land {
+      display: inline-block;
+      margin-top: 0;
+    }
+    .cms-lede {
+      justify-self: end;
+      max-width: 22rem;
+      padding-bottom: 0.35rem;
+    }
+  }
+
+  /* ------------------------------------------------ headline: the text box */
+  /* "Make changes" sits in a picked text box, the way a heading
+     looks while you edit it: a blue outline, square corner handles, a tag
+     with the block's name and a blinking caret after the last word. */
+  .cms-hbox {
+    --pad-y: 0.05em;
+    --pad-x: 0.11em;
+    --pad-end: 0.17em;
+    position: relative;
+    display: inline-block;
+    margin-left: calc(var(--pad-x) * -1);
+    padding: var(--pad-y) var(--pad-end) var(--pad-y) var(--pad-x);
+    /* Plain wrapping, like a text box, so the typed copy breaks lines where the real words do. */
+    text-wrap: wrap;
+  }
+  .cms-hsel {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-blue);
+    pointer-events: none;
+  }
+  .cms-hsel i {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #fff;
+    border: 2px solid var(--color-blue);
+  }
+  .cms-hsel i:nth-child(1) {
+    top: -5.5px;
+    left: -5.5px;
+  }
+  .cms-hsel i:nth-child(2) {
+    top: -5.5px;
+    right: -5.5px;
+  }
+  .cms-hsel i:nth-child(3) {
+    bottom: -5.5px;
+    left: -5.5px;
+  }
+  .cms-hsel i:nth-child(4) {
+    bottom: -5.5px;
+    right: -5.5px;
+  }
+  /* The tag is drawn by CSS so the word "Heading" is never part of the heading's text. */
+  .cms-hsel::before {
+    content: "Heading";
+    position: absolute;
+    bottom: 100%;
+    left: 10px;
+    padding: 4px 7px 3px;
+    background: var(--color-blue);
+    color: var(--color-on-blue);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* A text caret that takes up no room (its width is handed back by the margin), so it never moves a word. */
+  .cms-caret {
+    --caret: max(1.5px, 0.06em);
+    display: inline-block;
+    width: var(--caret);
+    height: 0.9em;
+    margin-right: calc(var(--caret) * -1);
+    background: currentColor;
+    vertical-align: -0.12em;
+    animation: cms-blink 1.06s step-end infinite;
+  }
+  .cms-title .cms-caret {
+    --caret: max(2px, 0.045em);
+  }
+
+  /* The typed copy sits exactly over the real words (same box, same wrapping). */
+  .cms-htyped {
+    position: absolute;
+    inset: var(--pad-y) var(--pad-end) var(--pad-y) var(--pad-x);
+    display: none;
+  }
+  .cms-title:is([data-type="pre"], [data-type="typing"]) .cms-htyped {
+    display: block;
+  }
+  /* While it types, the real words keep their space (and stay readable to screen readers) but are not drawn. */
+  .cms-title:is([data-type="pre"], [data-type="typing"]) .cms-hreal {
+    color: transparent;
+  }
+  .cms-title:is([data-type="pre"], [data-type="typing"]) .cms-hbox > .cms-caret {
+    visibility: hidden;
+  }
+  /* A caret holds still while keys are being pressed and blinks when they stop. */
+  .cms-title[data-type="typing"] .cms-caret,
+  .cms-slot[data-typing] .cms-caret {
+    animation: none;
+  }
+
+  /* "Anytime." lands highlighted, like selected text in the editor. It has its
+     own line, except on a desktop (see the head, above). A tint rather than
+     solid blue, so it never reads as a button. */
+  .cms-land {
+    position: relative;
+    z-index: 0;
+    display: block;
+    width: fit-content;
+    margin-top: 0.06em;
+  }
+  .cms-land::before {
+    content: "";
+    position: absolute;
+    inset: 0.06em -0.09em 0.01em;
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-blue) 28%, transparent);
+    transform-origin: left center;
+  }
+  .cms-title:is([data-type="pre"], [data-type="typing"], [data-type="typed"]) .cms-land {
+    opacity: 0;
+  }
+  .cms-title[data-type="land"] .cms-land {
+    animation: cms-land-in 0.42s var(--ease) 0.12s both;
+  }
+  .cms-title[data-type="land"] .cms-land::before {
+    animation: cms-swipe 0.5s cubic-bezier(0.65, 0, 0.25, 1) both;
+  }
+
+  /* ------------------------------------------------------------ the editor */
+  /* A small site editor, drawn in HTML. Phones get the blocks as a strip under
+     the page and the page in its phone layout; wider screens get a panel on
+     the left. It sizes itself from its own width, not the window's. */
+  .cms-demo {
+    --cms-line: #e3e6e0;
+    --site-bg: #fdf8f1;
+    --site-ink: #12312e;
+    --site-ink-2: #4f605c;
+    --site-accent: #0f5e5a;
+    --site-line: #efe4d4;
+    position: relative;
+    container: cms / inline-size;
+  }
+  .cms-demo .cms-app {
+    position: relative;
+  }
+
+  /* ---- toolbar */
+  .cms-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--cms-line);
+    color: var(--color-ink);
+    font-size: 12.5px;
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .cms-page {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cms-page svg:last-child {
+    color: var(--color-ink-3);
+  }
+  .cms-views {
+    display: inline-flex;
+    margin-inline: auto;
+    padding: 2px;
+    background: var(--color-paper);
+  }
+  .cms-views > span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 24px;
+    color: var(--color-ink-3);
+  }
+  /* The view switch shows the page the way the visitor is looking at it. */
+  .cms-views .cms-view-phone {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: 0 1px 2px rgb(12 14 13 / 0.14);
+  }
+  .cms-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    padding: 0 9px;
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .cms-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1f9d55;
+    box-shadow: 0 0 0 3px rgb(31 157 85 / 0.18);
+  }
+  .cms-demo:is([data-pub="draft"], [data-pub="busy"]) .cms-status i {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--color-ink-3);
+  }
+  .cms-demo[data-pub="done"] .cms-status i {
+    animation: cms-live 0.6s var(--ease) both;
+  }
+  .cms-publish {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    height: 30px;
+    padding: 0 12px;
+    overflow: hidden;
+    background: var(--color-blue);
+    color: var(--color-on-blue);
+    font-weight: 800;
+  }
+  /* Progress while it publishes: a bar along the bottom of the button. */
+  .cms-publish::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .cms-demo[data-pub="busy"] .cms-publish::after {
+    animation: cms-progress 0.78s cubic-bezier(0.45, 0, 0.3, 1) both;
+  }
+  /* Labels that swap stay in one cell, so the toolbar never shifts. */
+  .cms-stack {
+    display: inline-grid;
+    justify-items: center;
+  }
+  .cms-status .cms-stack {
+    justify-items: start;
+  }
+  .cms-stack > * {
+    grid-area: 1 / 1;
+  }
+  .cms-draft,
+  .cms-pub-busy,
+  .cms-pub-done,
+  .cms-demo:is([data-pub="draft"], [data-pub="busy"]) .cms-live,
+  .cms-demo:is([data-pub="busy"], [data-pub="done"]) .cms-pub-rest {
+    visibility: hidden;
+  }
+  .cms-demo:is([data-pub="draft"], [data-pub="busy"]) .cms-draft,
+  .cms-demo[data-pub="busy"] .cms-pub-busy,
+  .cms-demo[data-pub="done"] .cms-pub-done {
+    visibility: visible;
+  }
+
+  /* ---- blocks panel (a strip under the page on phones) */
+  .cms-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .cms-blocks {
+    order: 2;
+    padding: 8px;
+    border-top: 1px solid var(--cms-line);
+    background: #fff;
+  }
+  .cms-blocks-title,
+  .cms-blocks-hint {
+    display: none;
+  }
+  .cms-tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cms-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 54px;
+    border: 1px solid var(--cms-line);
+    background: #f8f9f7;
+    color: var(--color-ink);
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1;
+    transition:
+      border-color 0.15s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+  .cms-tile svg {
+    color: var(--color-ink-2);
+  }
+  .cms-tile[data-block="map"] {
+    display: none;
+  }
+  .cms-tile[data-held] {
+    border-color: var(--color-blue);
+    background: var(--color-blue-soft);
+  }
+
+  /* ---- canvas: the page being edited, on a dotted work surface */
+  .cms-canvas {
+    position: relative;
+    padding: 9px 12px 14px;
+    background-color: #eceee9;
+    background-image: radial-gradient(circle, #d2d6cf 1px, transparent 1.4px);
+    background-size: 14px 14px;
+  }
+  .cms-frame {
+    margin: 0 0 6px 1px;
+    color: var(--color-ink-3);
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .cms-frame-desk {
+    display: none;
+  }
+
+  /* ---- the page: a website for a made-up local cafe */
+  .cms-site {
+    background: var(--site-bg);
+    color: var(--site-ink);
+    box-shadow:
+      0 0 0 1px rgb(12 14 13 / 0.08),
+      0 14px 30px -18px rgb(12 14 13 / 0.35);
+  }
+  .cms-site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 42px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--site-line);
+  }
+  .cms-site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  /* A sun on the water, as a little logo. */
+  .cms-site-logo i {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 74%, #ffb54a 0 31%, transparent 32%),
+      var(--site-accent);
+  }
+  .cms-site-links {
+    display: none;
+    gap: 20px;
+    color: var(--site-ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .cms-site-hero {
+    position: relative;
+    display: grid;
+    grid-template-areas: "photo" "heading" "text" "button";
+    padding: 12px 14px 18px;
+  }
+  .cms-slot {
+    position: relative;
+    min-width: 0;
+  }
+  .cms-slot[data-slot="heading"] {
+    grid-area: heading;
+    margin-top: 14px;
+  }
+  .cms-slot[data-slot="text"] {
+    grid-area: text;
+    margin-top: 7px;
+  }
+  /* Room above the button for its name tag, so the tag never sits on the words. */
+  .cms-slot[data-slot="button"] {
+    grid-area: button;
+    justify-self: start;
+    margin-top: 24px;
+  }
+  .cms-slot[data-slot="photo"] {
+    grid-area: photo;
+  }
+  .cms-blk {
+    position: relative;
+  }
+  /* Replay clears the page with a quick fade instead of a blink. */
+  .cms-demo[data-replay] .cms-blk {
+    transition: opacity 0.25s var(--ease);
+  }
+  /* Two set lines ("Summer hours / are here"), typed with a press of Enter between them. */
+  .cms-site-h {
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    white-space: pre-line;
+    text-wrap: wrap;
+  }
+  .cms-site-p {
+    color: var(--site-ink-2);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .cms-site-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--site-accent);
+    color: var(--site-bg);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cms-photo {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #efe6d8;
+  }
+  .cms-photo > svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .cms-photo-wait {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    color: #a8987d;
+  }
+
+  /* ---- typing inside a block: the real words hold the space, the copy types on top */
+  .cms-tw {
+    position: relative;
+  }
+  .cms-site-btn .cms-tw {
+    display: inline-block;
+  }
+  .cms-tw-typed {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+
+  /* ---- picked block: blue box, corner handles, name tag */
+  .cms-sel {
+    position: absolute;
+    inset: -5px;
+    display: none;
+    border: 1.5px solid var(--color-blue);
+    pointer-events: none;
+  }
+  .cms-slot[data-sel] .cms-sel,
+  .cms-demo:not([data-phase]) .cms-slot[data-slot="button"] .cms-sel {
+    display: block;
+  }
+  .cms-sel i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border: 1.5px solid var(--color-blue);
+  }
+  .cms-sel i:nth-child(1) {
+    top: -4.25px;
+    left: -4.25px;
+  }
+  .cms-sel i:nth-child(2) {
+    top: -4.25px;
+    right: -4.25px;
+  }
+  .cms-sel i:nth-child(3) {
+    bottom: -4.25px;
+    left: -4.25px;
+  }
+  .cms-sel i:nth-child(4) {
+    bottom: -4.25px;
+    right: -4.25px;
+  }
+  .cms-sel b {
+    position: absolute;
+    bottom: 100%;
+    left: 7px;
+    padding: 3px 6px;
+    background: var(--color-blue);
+    color: var(--color-on-blue);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  /* Under the box where the block above leaves no room for the tag, as editors do. */
+  .cms-slot[data-slot="text"] .cms-sel b {
+    top: 100%;
+    bottom: auto;
+  }
+  /* The little bold / italic / link bar that floats over words being typed. */
+  .cms-fmt {
+    position: absolute;
+    right: -1.5px;
+    bottom: calc(100% + 6px);
+    display: none;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: 0 8px 18px -8px rgb(12 14 13 / 0.5);
+  }
+  .cms-fmt span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 24px;
+  }
+  .cms-slot[data-typing] .cms-fmt {
+    display: flex;
+    animation: cms-rise 0.2s var(--ease) both;
+  }
+
+  /* ---- the build: empty page, drop zones, blocks snapping in */
+  .cms-site-hint {
+    display: none;
+  }
+  /* The label steps aside once a block is over the page. */
+  .cms-demo[data-empty]:has(.cms-slot[data-s="over"]) .cms-site-hint {
+    color: transparent;
+  }
+  .cms-demo[data-empty] .cms-site-hint {
+    position: absolute;
+    inset: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1.5px dashed #d8cbb7;
+    color: #766a5b;
+    font-size: 12.5px;
+    font-weight: 650;
+  }
+  .cms-slot:is([data-s="empty"], [data-s="over"]) .cms-blk {
+    opacity: 0;
+  }
+  .cms-slot[data-s="over"]::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1.5px dashed var(--color-blue);
+    background: rgb(0 84 251 / 0.08);
+    animation: cms-fade 0.18s var(--ease) both;
+  }
+  .cms-slot:is([data-s="in"], [data-s="load"]) .cms-blk {
+    animation: cms-pop 0.46s cubic-bezier(0.3, 1.45, 0.55, 1) both;
+  }
+  .cms-slot[data-s="in"] .cms-tw-real {
+    color: transparent;
+  }
+  .cms-slot[data-s="in"] .cms-tw-typed {
+    display: block;
+  }
+  .cms-slot:is([data-s="in"], [data-s="load"]) .cms-photo-wait {
+    display: grid;
+  }
+  .cms-slot[data-s="in"] .cms-photo > svg {
+    visibility: hidden;
+  }
+  .cms-slot[data-s="load"] .cms-photo > svg {
+    animation: cms-wipe 0.72s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+
+  /* ---- "Published" note */
+  /* Just under the toolbar, near the Publish button that was pressed. It only
+     covers the "Home" label and the top edge of the page, never the words or
+     the button that were just added. */
+  .cms-toast {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px 8px 10px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 12.5px;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -8px);
+    transition:
+      opacity 0.25s var(--ease),
+      transform 0.3s var(--ease),
+      visibility 0s linear 0.3s;
+  }
+  .cms-toast svg {
+    flex: none;
+    color: #4cd38a;
+  }
+  .cms-demo[data-toast] .cms-toast {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+
+  /* ---- the pointer, with a name tag like a shared cursor */
+  /* At rest it waits just beside the button, the last thing it edited. On
+     phones the button always sits the same distance up from the bottom (blocks
+     strip, page margins, half the button: 121px), so the pointer is measured
+     from there and stays level with it at every width. */
+  .cms-pointer {
+    position: absolute;
+    bottom: 127px;
+    left: 130px;
+    z-index: 4;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+  }
+  .cms-demo[data-phase="pre"] .cms-pointer {
+    opacity: 0;
+  }
+  .cms-arrow {
+    position: absolute;
+    top: -1.5px;
+    left: -1.5px;
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgb(12 14 13 / 0.3));
+    transform-origin: 1.5px 1.5px;
+    transition: transform 0.09s ease-out;
+  }
+  .cms-pointer[data-press] .cms-arrow {
+    transform: scale(0.84);
+  }
+  .cms-you {
+    position: absolute;
+    top: 20px;
+    left: 13px;
+    padding: 3px 6px;
+    background: var(--color-blue);
+    color: var(--color-on-blue);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  /* The block being dragged: a lifted copy of its tile, tilted, with a shadow. */
+  .cms-ghost {
+    position: absolute;
+    top: -16px;
+    left: -20px;
+    display: none;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 13px 0 10px;
+    border: 1.5px solid var(--color-blue);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 18px 30px -14px rgb(12 14 13 / 0.5);
+    rotate: -4deg;
+  }
+  .cms-pointer[data-ghost="heading"] .cms-ghost[data-g="heading"],
+  .cms-pointer[data-ghost="text"] .cms-ghost[data-g="text"],
+  .cms-pointer[data-ghost="photo"] .cms-ghost[data-g="photo"],
+  .cms-pointer[data-ghost="button"] .cms-ghost[data-g="button"] {
+    display: flex;
+    animation: cms-lift 0.2s var(--ease) both;
+  }
+  .cms-pointer[data-drop] .cms-ghost {
+    animation: cms-ghost-drop 0.17s ease-in both;
+  }
+
+  /* ---- Replay: sits in the window's top bar, like one of its own buttons */
+  .cms-replay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 34px;
+    color: var(--color-ink-2);
+    opacity: 0.75;
+    cursor: pointer;
+    transition: opacity 0.15s var(--ease);
+  }
+  .cms-replay:hover {
+    opacity: 1;
+  }
+
+  /* ------------------------------------------------------- small phones */
+  /* The view switch steps out, so Publish keeps all its room. */
+  @container cms (max-width: 329px) {
+    .cms-views {
+      display: none;
+    }
+    .cms-status {
+      margin-left: auto;
+    }
+  }
+
+  /* ---------------------------------------------------- tablets and up */
+  @container cms (min-width: 600px) {
+    .cms-tools {
+      height: 46px;
+      gap: 10px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+    .cms-views > span {
+      width: 30px;
+    }
+    .cms-views .cms-view-phone {
+      background: none;
+      color: var(--color-ink-3);
+      box-shadow: none;
+    }
+    .cms-views .cms-view-desk {
+      background: #fff;
+      color: var(--color-ink);
+      box-shadow: 0 1px 2px rgb(12 14 13 / 0.14);
+    }
+    .cms-body {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+    }
+    .cms-blocks {
+      order: 0;
+      padding: 10px 8px;
+      border-top: 0;
+      border-right: 1px solid var(--cms-line);
+    }
+    .cms-tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cms-tile {
+      height: 54px;
+      font-size: 11.5px;
+    }
+    .cms-canvas {
+      padding: 12px 20px 20px;
+    }
+    .cms-frame-desk {
+      display: inline;
+    }
+    .cms-frame-phone {
+      display: none;
+    }
+    .cms-site-nav {
+      height: 48px;
+      padding: 0 clamp(18px, 2.4cqi, 30px);
+    }
+    .cms-site-logo {
+      font-size: 14px;
+    }
+    .cms-site-links {
+      display: flex;
+    }
+    .cms-site-menu {
+      display: none;
+    }
+    .cms-site-hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto auto 1fr;
+      grid-template-areas: ". photo" "heading photo" "text photo" "button photo" ". photo";
+      column-gap: clamp(20px, 3.2cqi, 44px);
+      padding: clamp(20px, 2.9cqi, 38px) clamp(18px, 2.4cqi, 30px) clamp(22px, 3.1cqi, 40px);
+    }
+    .cms-slot[data-slot="heading"] {
+      margin-top: 0;
+    }
+    .cms-slot[data-slot="text"] {
+      margin-top: clamp(8px, 1cqi, 14px);
+    }
+    .cms-slot[data-slot="button"] {
+      margin-top: clamp(24px, 2.2cqi, 30px);
+    }
+    .cms-slot[data-slot="photo"] {
+      align-self: center;
+    }
+    .cms-site-h {
+      font-size: clamp(26px, 3.4cqi, 46px);
+    }
+    .cms-site-p {
+      font-size: clamp(14px, 1.4cqi, 17px);
+    }
+    .cms-site-btn {
+      height: clamp(36px, 3.5cqi, 42px);
+      padding: 0 clamp(18px, 2cqi, 24px);
+      font-size: clamp(13px, 1.2cqi, 14.5px);
+    }
+    .cms-photo {
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+    }
+    .cms-toast {
+      top: 8px;
+    }
+    .cms-pointer {
+      top: 77%;
+      bottom: auto;
+      left: 228px;
+    }
+  }
+
+  /* ---------------------------------------------------------- desktops */
+  @container cms (min-width: 900px) {
+    .cms-tools {
+      height: 48px;
+      padding: 0 14px;
+    }
+    .cms-body {
+      grid-template-columns: 216px minmax(0, 1fr);
+    }
+    .cms-blocks {
+      display: flex;
+      flex-direction: column;
+      padding: 14px 14px 14px;
+    }
+    .cms-blocks-title {
+      display: block;
+      margin: 0 0 10px 1px;
+      font-size: 12.5px;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+    .cms-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cms-tile {
+      height: 72px;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+    .cms-tile[data-block="map"] {
+      display: flex;
+    }
+    .cms-photo {
+      aspect-ratio: 3 / 2;
+    }
+    .cms-blocks-hint {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 14px;
+      color: var(--color-ink-3);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .cms-canvas {
+      padding: 12px 28px 26px;
+    }
+    .cms-pointer {
+      top: 74%;
+      left: 400px;
+    }
+  }
+
+  /* ------------------------------------------ when nothing should move */
+  @media (prefers-reduced-motion: reduce) {
+    .cms-caret {
+      animation: none;
+    }
+    .cms-blk,
+    .cms-tile,
+    .cms-toast,
+    .cms-pointer {
+      transition: none;
+    }
+  }
+
+  /* Windows High Contrast drops fills, so Replay gets an edge like the page's other buttons. */
+  @media (forced-colors: active) {
+    .cms-replay {
+      border: 2px solid ButtonText;
+    }
+  }
+}
+
+@keyframes cms-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes cms-land-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em);
+  }
+}
+@keyframes cms-swipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes cms-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cms-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes cms-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cms-lift {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    rotate: 0deg;
+  }
+}
+@keyframes cms-ghost-drop {
+  to {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+@keyframes cms-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes cms-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes cms-live {
+  from {
+    box-shadow: 0 0 0 0 rgb(31 157 85 / 0.5);
+  }
+  to {
+    box-shadow: 0 0 0 3px rgb(31 157 85 / 0.18);
+  }
+}

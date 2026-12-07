@@ -160,7 +160,8 @@ export default function Footer() {
               color: 'var(--color-foreground-subtle)',
             }}
           >
-            &copy; {new Date().getFullYear()} Riley Tech Studio. All rights reserved. ABN 82 944 887 387
+            &copy; {new Date().getFullYear()} Riley Tech Studio. All rights reserved. ABN 82 944 887 387 ·{' '}
+            <a href="/privacy" style={{ textDecoration: 'underline', color: 'inherit' }}>Privacy</a>
           </span>
 
           <span

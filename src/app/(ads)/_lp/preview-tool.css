@@ -1,0 +1,398 @@
+/* The preview settings page (/web-design/previews, dev only). Plain CSS with its own
+   class names, so it never depends on the landing page's Tailwind build. Imported by
+   PreviewTool.tsx only, outside the landing page's layers, so it wins over them. */
+
+.pv {
+  --pv-tile: #2563eb;
+  --pv-band: #059669;
+  --pv-phone: #ea580c;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 26px 32px 40px;
+  color: var(--color-ink, #0c0e0d);
+}
+
+.pv-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.pv-kicker {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-3, #5d6661);
+}
+.pv-title {
+  margin-top: 6px;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.pv-intro {
+  max-width: 66ch;
+  margin-top: 10px;
+  color: var(--color-ink-2, #39403c);
+}
+.pv-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--color-blue-ink, #0054fb);
+  white-space: nowrap;
+}
+
+.pv-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.pv-site {
+  position: relative;
+  padding: 7px 14px;
+  border: 1px solid var(--color-rule, #cfd3cc);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pv-site:hover {
+  border-color: var(--color-ink-3, #5d6661);
+}
+.pv-site[aria-pressed='true'] {
+  border-color: var(--color-ink, #0c0e0d);
+  background: var(--color-ink, #0c0e0d);
+  color: var(--color-on-night, #f3f4f1);
+}
+/* Not saved yet. */
+.pv-site i {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--pv-phone);
+}
+
+.pv-grid {
+  display: grid;
+  grid-template-columns: 324px 204px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  min-width: 1080px;
+  margin-top: 20px;
+}
+.pv-col h2,
+.pv-look-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.pv-col h2 small {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink-3, #5d6661);
+}
+.pv-scrollbox {
+  height: calc(100vh - 230px);
+  min-height: 420px;
+  padding: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--color-rule, #cfd3cc);
+  background: var(--color-paper-2, #e8eae5);
+}
+.pv-capture {
+  position: relative;
+  margin: 0 auto;
+  user-select: none;
+}
+.pv-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.16);
+}
+.pv-empty,
+.pv-wait {
+  padding: 14px;
+  font-size: 0.92rem;
+  color: var(--color-ink-2, #39403c);
+}
+
+/* The showcase's scroll: drag it to move, drag its top or bottom edge to resize. */
+.pv-band {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  outline: 2px solid var(--pv-band);
+  background: rgb(5 150 105 / 0.14);
+  cursor: grab;
+  touch-action: none;
+}
+.pv-band:active {
+  cursor: grabbing;
+}
+.pv-handle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.pv-handle::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 40px;
+  height: 6px;
+  margin-left: -20px;
+  border-radius: 3px;
+  background: var(--pv-band);
+  box-shadow: 0 0 0 2px #fff;
+}
+.pv-handle-top {
+  top: -7px;
+}
+.pv-handle-bottom {
+  bottom: -7px;
+}
+.pv-label {
+  position: absolute;
+  top: 9px;
+  left: 6px;
+  padding: 2px 6px;
+  background: var(--pv-band);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* The collage tile: dragged by its tag, so the scroll underneath stays easy to grab. */
+.pv-tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  outline: 2px dashed var(--pv-tile);
+  outline-offset: -2px;
+  background: rgb(37 99 235 / 0.1);
+  pointer-events: none;
+}
+.pv-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 3px 8px;
+  background: var(--pv-tile);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.pv-phonebox {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  outline: 2px solid var(--pv-phone);
+  background: rgb(234 88 12 / 0.12);
+  cursor: grab;
+  touch-action: none;
+}
+.pv-phonebox:active {
+  cursor: grabbing;
+}
+.pv-phonebox .pv-label {
+  background: var(--pv-phone);
+}
+
+.pv-side {
+  min-width: 0;
+  height: calc(100vh - 202px);
+  min-height: 448px;
+  padding-right: 6px;
+  overflow-y: auto;
+}
+.pv-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.pv-field {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+.pv-field label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.pv-field input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-rule, #cfd3cc);
+  background: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pv-field input:focus-visible {
+  outline: 2px solid var(--color-blue, #0054fb);
+  outline-offset: 1px;
+}
+.pv-field small {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--color-ink-3, #5d6661);
+}
+.pv-mark {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+.pv-mark-tile {
+  border: 2px dashed var(--pv-tile);
+}
+.pv-mark-band {
+  background: var(--pv-band);
+}
+.pv-mark-phone {
+  background: var(--pv-phone);
+}
+.pv-facts {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--color-ink-2, #39403c);
+}
+
+.pv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.pv-btn {
+  padding: 10px 16px;
+  border: 1px solid var(--color-ink, #0c0e0d);
+  background: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pv-btn-main {
+  border-color: var(--color-blue, #0054fb);
+  background: var(--color-blue, #0054fb);
+  color: #fff;
+}
+.pv-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pv-status {
+  min-height: 1.5em;
+  margin-top: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.pv-status[data-tone='busy'] {
+  color: var(--color-ink-2, #39403c);
+}
+.pv-status[data-tone='ok'] {
+  color: #047857;
+}
+.pv-status[data-tone='error'] {
+  color: var(--color-error, #c2310a);
+}
+
+.pv-look-title {
+  margin-top: 18px;
+}
+.pv-stage {
+  max-width: 760px;
+}
+/* The scroll moves the full capture from the first screen to the last, like the showcase's page image. */
+.pv .pv-scroll {
+  transform: translateY(calc(var(--from) * -100cqw / 1440));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pv .pv-scroll {
+    animation: pv-scroll var(--dur, 20s) ease-in-out 1s infinite alternate;
+  }
+}
+@keyframes pv-scroll {
+  0%,
+  6% {
+    transform: translateY(calc(var(--from) * -100cqw / 1440));
+  }
+  94%,
+  100% {
+    transform: translateY(calc(var(--to) * -100cqw / 1440));
+  }
+}
+.pv-screen {
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 20px;
+  background: var(--color-paper-2, #e8eae5);
+}
+/* Undo the landing page's phone picture rules (.phone img): this is the whole page, not one screen. */
+.pv .pv-screen img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: fill;
+  border-radius: 0;
+  transform: translateY(calc(var(--top) * -100cqw / 390));
+}
+
+.pv-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 760px;
+  margin-top: 14px;
+}
+.pv-frame figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.pv-frame figcaption span {
+  font-weight: 500;
+  color: var(--color-ink-3, #5d6661);
+  font-variant-numeric: tabular-nums;
+}
+.pv-crop {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--color-paper-2, #e8eae5);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
+}
+.pv-crop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(calc(var(--top) * -100cqw / 1440));
+}
