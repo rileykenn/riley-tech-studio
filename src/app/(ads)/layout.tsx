@@ -32,11 +32,14 @@ const TAG_ID = ADS_ID || GA4_ID;
 
 // There is no cookie banner, so for visitors in the EEA, the UK and Switzerland
 // Google's consent defaults are denied: the tag then runs for them without ad
-// cookies or identifiers, as Google's EU user consent policy expects. Nobody
-// else is affected.
+// cookies, and with ads_data_redaction the click id is left out of the Ads pings
+// sent without consent (the page's own attribution note in track.ts still keeps
+// the click details for the lead). Nobody else is affected.
 const CONSENT_DENIED_REGIONS = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT',
   'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+  // EU outermost regions that Google geolocates as their own country codes.
+  'GF', 'GP', 'MQ', 'RE', 'YT', 'MF', 'AX',
 ];
 const CONSENT_DEFAULTS = JSON.stringify({
   ad_storage: 'denied',
@@ -56,7 +59,7 @@ export default function AdsLayout({ children }: Readonly<{ children: React.React
           <>
             {/* Consent defaults have to be queued before the tag loads, so this goes first. */}
             <Script id="gtag-init" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',${CONSENT_DEFAULTS});gtag('js',new Date());${
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',${CONSENT_DEFAULTS});gtag('set','ads_data_redaction',true);gtag('js',new Date());${
                 ADS_ID ? `gtag('config','${ADS_ID}',{allow_enhanced_conversions:true});` : ''
               }${GA4_ID ? `gtag('config','${GA4_ID}');` : ''}`}
             </Script>

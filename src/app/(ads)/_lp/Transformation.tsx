@@ -10,7 +10,7 @@ const ICONS = [CalendarCheck, PhoneCall, Lightning, UsersThree];
 /**
  * "Doesn't just look good.": one client's site beside what it did for the business,
  * on the page's own paper like the sections around it. Styles: results.css.
- * Left out of the live site until the real figures are in (SHOW_RESULTS in data.ts).
+ * Hidden only while the figures are marked as samples (SHOW_RESULTS in data.ts).
  */
 export function Transformation() {
   if (!SHOW_RESULTS) return null;

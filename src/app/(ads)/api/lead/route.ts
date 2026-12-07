@@ -23,7 +23,7 @@ const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 const LEAD_WEBHOOK_URL = process.env.LEAD_WEBHOOK_URL;
 
 // Leads that came from a Google ad click are tagged with this source. The rest
-// (organic, direct, shared links: the home page gets plenty) go in untagged,
+// (no ad click on record: organic, direct, shared links, or an old click) go in untagged,
 // like the old contact form's, so the inbox shows them as website enquiries.
 const AD_SOURCE = 'google-ads-lp';
 const MAX_BODY_CHARS = 12_000;
@@ -43,6 +43,8 @@ const ATTRIBUTION_KEYS = [
   'utm_campaign',
   'utm_term',
   'utm_content',
+  'gad_source',
+  'gad_campaignid',
   'landing',
   'referrer',
 ] as const;
@@ -244,11 +246,14 @@ export async function POST(req: Request) {
   }
 
   // Only an ad click brings Google's click id (or Google cpc tags) with it.
-  // Anything else is organic or direct, and is labelled that way so the inbox
-  // and the alert never overstate what the ads bring in.
+  // Anything else has no ad click on record (organic, direct, or a click whose
+  // details were lost), and is labelled that way so the inbox and the alert
+  // never overstate what the ads bring in.
   const tagged = (key: string) => (attribution[key] ?? '').toLowerCase();
   const fromAd =
-    Boolean(attribution.gclid || attribution.gbraid || attribution.wbraid) ||
+    Boolean(
+      attribution.gclid || attribution.gbraid || attribution.wbraid || attribution.gad_source || attribution.gad_campaignid,
+    ) ||
     (tagged('utm_source') === 'google' && tagged('utm_medium') === 'cpc');
   // The town is the page's. It is a search town only when an ad sent them there.
   const townLine = town ? (fromAd ? `Searching in: ${town}` : `Page for: ${town}`) : '';
@@ -265,7 +270,7 @@ export async function POST(req: Request) {
 
   const message = [
     ...(doubt ? [`CHECK FIRST, THIS MAY BE SPAM: ${doubt}.`, ''] : []),
-    `${kind[0].toUpperCase()}${kind.slice(1)} (${fromAd ? 'Google Ads landing page' : 'website, not from an ad'})`,
+    `${kind[0].toUpperCase()}${kind.slice(1)} (${fromAd ? 'Google Ads landing page' : 'website, no ad click recorded'})`,
     ...(company ? [`Business name: ${company}`] : []),
     ...(need ? [`Needs: ${need}`] : []),
     ...(business ? [`Business type: ${business}`] : []),

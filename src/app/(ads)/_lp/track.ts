@@ -78,7 +78,18 @@ export function trackLead(details: { email: string; phone: string; need: string;
 
 const STORE_KEY = 'rts_lp_attribution';
 const MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
-const CLICK_KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const;
+const CLICK_KEYS = [
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'gad_source',
+  'gad_campaignid',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+] as const;
 
 export type Attribution = Partial<Record<(typeof CLICK_KEYS)[number] | 'landing' | 'referrer', string>>;
 

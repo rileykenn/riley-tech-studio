@@ -425,9 +425,8 @@ export const COMPARE: { usual: string; mine: string }[] = [
 
 /**
  * The "Doesn't just look good" section: what Stone Grill's site did for the business.
- * PLACEHOLDERS. Every `value` is blank until a real figure is in hand, and a blank
- * shows on the page as an empty slot. Fill all of them (and RESULTS_SOURCE) before
- * this section goes live in the ads. Never estimate one.
+ * Real figures, confirmed by Riley on 2026-12-07. Change one only for another real
+ * figure. Never estimate one.
  */
 export type Result = {
   /** The big figure, e.g. "+62%" or "#1". Blank = not known yet. */
@@ -441,12 +440,10 @@ export type Result = {
 export const RESULTS_CLIENT: ClientSlug = 'stonegrill';
 
 /**
- * The figures below are SAMPLES, made up so you can see the layout. While this
- * is true the whole results section only shows on your own computer (npm run dev).
- * The live site leaves it out, so it never shows a made-up number or credits
- * figures that don't exist yet. Put the real figures in, then set this to false.
+ * Set this to true only to try out sample figures: the whole results section then
+ * shows on your own computer (npm run dev) and the live site leaves it out.
  */
-export const RESULTS_ARE_SAMPLES = true;
+export const RESULTS_ARE_SAMPLES = false;
 
 /** Whether the results section is on the page: real figures, or npm run dev. */
 export const SHOW_RESULTS = !RESULTS_ARE_SAMPLES || process.env.NODE_ENV === 'development';
