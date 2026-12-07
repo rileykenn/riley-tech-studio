@@ -10,7 +10,7 @@ const OFFERS = [
   {
     icon: FlowArrow,
     title: 'Custom software',
-    body: 'Scheduling, rosters, quoting, payroll, client portals. When off-the-shelf tools don’t fit how your business runs, we build the system that does. CleanRoute Pro below runs a cleaning company’s whole operation.',
+    body: 'Scheduling, rosters, quoting, payroll, client portals. When off-the-shelf tools don’t fit how your business runs, we build the system that does. CleanRoute Pro, on our Work page, runs a cleaning company’s whole operation.',
     tinted: true,
     wide: true,
   },

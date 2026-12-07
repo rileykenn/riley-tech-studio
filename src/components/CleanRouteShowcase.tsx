@@ -23,7 +23,7 @@ const TESTIMONIAL = {
 export default function CleanRouteShowcase() {
   return (
     <section
-      id="work"
+      id="cleanroute"
       style={{
         paddingTop: 'var(--section-gap)',
         paddingBottom: 'var(--section-gap)',
@@ -327,7 +327,7 @@ export default function CleanRouteShowcase() {
         >
           Want software that runs your business like this?{' '}
           <a
-            href="/#contact"
+            href="/#quote"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

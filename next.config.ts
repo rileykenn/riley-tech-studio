@@ -11,9 +11,20 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The landing page used to live at /web-design; it is the home page now.
+      // Only this exact path moves: the town versions stay at /web-design/<town>.
+      // Temporary (307) on purpose: the redesign may take the home page back,
+      // and browsers keep a permanent redirect forever. /web-design is kept out
+      // of Google either way, so a permanent one would gain nothing.
+      {
+        source: "/web-design",
+        destination: "/",
+        permanent: false,
+      },
+      // The home page's form is in its #quote section.
       {
         source: "/contact",
-        destination: "/#contact",
+        destination: "/#quote",
         permanent: true,
       },
     ];

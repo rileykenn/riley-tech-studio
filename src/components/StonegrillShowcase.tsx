@@ -303,7 +303,7 @@ export default function StonegrillShowcase() {
         >
           Want a booking system your restaurant owns?{' '}
           <a
-            href="/#contact"
+            href="/#quote"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

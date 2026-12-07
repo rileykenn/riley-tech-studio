@@ -53,7 +53,7 @@ const header = [
   `- [About](${SITE_URL}/about)`,
   `- [Blog](${SITE_URL}/blog)`,
   `- [Our Work — case studies](${SITE_URL}/work)`,
-  `- [Contact](${SITE_URL}/#contact)`,
+  `- [Contact](${SITE_URL}/#quote)`,
 ].join('\n');
 
 const llmsTxt = [

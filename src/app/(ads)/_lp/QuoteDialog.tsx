@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Phone, X } from '@phosphor-icons/react';
 import { RMark } from './bits';
-import { PHONE_DISPLAY, PHONE_TEL } from './data';
+import { NEW_WEBSITE, PHONE_DISPLAY, PHONE_TEL } from './data';
 import { QUOTE_EVENT, type QuoteEventDetail } from './QuoteButton';
 import { QuoteForm } from './QuoteForm';
 import { captureAttribution, trackContactClick, trackEvent } from './track';
@@ -20,6 +20,9 @@ export function QuoteDialog({ town }: { town: string }) {
   const [opened, setOpened] = useState(false);
   // It only starts again from a blank form after a request has been sent.
   const [session, setSession] = useState(0);
+  // The answer to "How can I help?": only a new website comes with the free demo,
+  // so the panel's title only promises one then.
+  const [need, setNeed] = useState('');
   const sent = useRef(false);
   // True only when a press began on the dimmed area beside the panel.
   const pressedBackdrop = useRef(false);
@@ -59,6 +62,7 @@ export function QuoteDialog({ town }: { town: string }) {
     if (sent.current) {
       sent.current = false;
       setSession((n) => n + 1);
+      setNeed('');
     }
   };
 
@@ -83,7 +87,7 @@ export function QuoteDialog({ town }: { town: string }) {
         <div className="flex items-center justify-between gap-4">
           <h2 id="quote-dialog-title" className="flex items-center gap-2.5 text-[1.02rem] font-bold">
             <RMark className="h-6 w-6" />
-            Your free demo
+            {need && need !== NEW_WEBSITE ? 'Get in touch' : 'Your free demo'}
           </h2>
           <button
             type="button"
@@ -101,6 +105,7 @@ export function QuoteDialog({ town }: { town: string }) {
               key={session}
               town={town}
               where="panel"
+              onNeedChange={setNeed}
               onSent={() => {
                 sent.current = true;
               }}

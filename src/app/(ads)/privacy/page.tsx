@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { RMark } from '../_lp/bits';
 import { ABN, EMAIL, PHONE_DISPLAY, PHONE_TEL } from '../_lp/data';
 import { Footer } from '../_lp/Sections';
 
-// The privacy page for the whole site: the main site's contact form and the
-// Google Ads landing page (/web-design). Google's rules for enhanced
+// The privacy page for the whole site, whose one form is the landing page's
+// (the home page and /web-design/<town>). Google's rules for enhanced
 // conversions need a page like this, linked from the page with the form.
 // Keep it true: if the forms, the tracking or the services below change,
 // change this page and the date at the top.
@@ -45,13 +46,13 @@ export default function PrivacyPage() {
     <>
       <header className="lp-header">
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-4">
-          <a href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Riley Tech Studio home">
+          <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Riley Tech Studio home">
             <RMark className="h-7 w-7 flex-none" />
             <span className="whitespace-nowrap text-[1.08rem] font-extrabold tracking-[-0.01em]">Riley Tech Studio</span>
-          </a>
-          <a href="/web-design" className="text-[0.98rem] font-[650] underline underline-offset-4">
+          </Link>
+          <Link href="/#quote" className="text-[0.98rem] font-[650] underline underline-offset-4">
             Get a free demo
-          </a>
+          </Link>
         </div>
       </header>
 
@@ -68,7 +69,7 @@ export default function PrivacyPage() {
           </p>
 
           <Section title="What I collect">
-            <p>When you fill in the free demo form, the contact form, or get in touch another way, I collect what you give me:</p>
+            <p>When you fill in the free demo form or get in touch another way, I collect what you give me:</p>
             <ul>
               <li>your name, email address and phone number</li>
               <li>your business name, the kind of business it is and the town you’re in</li>
@@ -100,10 +101,9 @@ export default function PrivacyPage() {
           <Section title="Google Ads and measuring enquiries">
             <p>
               I advertise on Google. To know whether an ad led to an enquiry, the pages use Google’s conversion tracking,
-              which may set cookies in your browser. When you send the demo form, your browser also sends Google a
-              scrambled (hashed) copy of your email address and phone number. Google uses that to match the enquiry to
-              the ad click, then discards it; it can’t be turned back into your details, and I never send Google
-              anything you wrote in the form.
+              which may set cookies in your browser. When you send the form, your browser also sends Google a
+              scrambled (hashed) copy of your email address and phone number. Google uses it to match the enquiry to an ad
+              click, so I can see which ads work. I never send Google your name, your business name or your message.
             </p>
             <p>
               You can read{' '}

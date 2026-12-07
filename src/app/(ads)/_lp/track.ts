@@ -53,12 +53,14 @@ export function trackContactClick(kind: 'call' | 'text', where: string) {
 export function trackLead(details: { email: string; phone: string; need: string; business: string; town: string }) {
   // Lets Google match the conversion to the click even when cookies are blocked
   // (enhanced conversions). gtag hashes these in the browser before sending.
-  // The mobile is optional on the form, so it is only included when given.
+  // The phone only goes when it is a full Australian number (+61 and 9 digits):
+  // a 1300 or 1800 number, or one typed without its area code, can't be written
+  // that way, so it is left out rather than sent wrong.
   const user: Record<string, string> = { email: details.email.trim().toLowerCase() };
   const digits = details.phone.replace(/\D/g, '');
-  if (digits.length >= 8) {
-    user.phone_number = digits.startsWith('61') ? `+${digits}` : digits.startsWith('0') ? `+61${digits.slice(1)}` : `+${digits}`;
-  }
+  const national =
+    digits.length === 11 && digits.startsWith('61') ? digits.slice(2) : digits.length === 10 && digits.startsWith('0') ? digits.slice(1) : '';
+  if (/^[23478]\d{8}$/.test(national)) user.phone_number = `+61${national}`;
   gtag('set', 'user_data', user);
 
   trackEvent('generate_lead', { need: details.need, business: details.business, town: details.town });
@@ -82,25 +84,33 @@ export function readAttribution(): Attribution {
     const raw = window.localStorage.getItem(STORE_KEY);
     if (!raw) return {};
     const { ts, ...rest } = JSON.parse(raw) as Attribution & { ts?: number };
-    if (!ts || Date.now() - ts > MAX_AGE_MS) return {};
+    if (!ts || Date.now() - ts > MAX_AGE_MS) {
+      // Too old to count, so it isn't kept either.
+      window.localStorage.removeItem(STORE_KEY);
+      return {};
+    }
     return rest;
   } catch {
     return {};
   }
 }
 
-/** Call once on page load. A fresh ad click replaces whatever was stored before. */
+/**
+ * Call once on page load. Only an ad click (or a tagged link) is kept, and a
+ * fresh one replaces whatever was stored before. Nothing is kept for anyone
+ * else, the home page's visitors included: the privacy page says the browser
+ * only keeps the click details.
+ */
 export function captureAttribution() {
   try {
+    readAttribution(); // clears an old entry that has run out
     const query = new URLSearchParams(window.location.search);
     const fromUrl: Attribution = {};
     for (const key of CLICK_KEYS) {
       const value = query.get(key);
       if (value) fromUrl[key] = value.slice(0, 300);
     }
-    const hasClick = Object.keys(fromUrl).length > 0;
-    const existing = readAttribution();
-    if (!hasClick && Object.keys(existing).length > 0) return;
+    if (Object.keys(fromUrl).length === 0) return;
     const next = {
       ...fromUrl,
       landing: window.location.pathname,

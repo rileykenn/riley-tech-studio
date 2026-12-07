@@ -98,4 +98,4 @@ If you don't have a website yet — or your current one is [outdated](/blog/how-
 
 ---
 
-*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra that work hand in hand with your Google presence. [Get in touch](/#contact) to talk about what's possible for your business.*
+*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra that work hand in hand with your Google presence. [Get in touch](/#quote) to talk about what's possible for your business.*

@@ -8,7 +8,7 @@
 - [About](https://www.rileytechstudio.com.au/about)
 - [Blog](https://www.rileytechstudio.com.au/blog)
 - [Our Work — case studies](https://www.rileytechstudio.com.au/work)
-- [Contact](https://www.rileytechstudio.com.au/#contact)
+- [Contact](https://www.rileytechstudio.com.au/#quote)
 
 ---
 
@@ -75,7 +75,7 @@ If your current website isn't doing that for you, it might be time for a convers
 
 ---
 
-*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#contact) to talk about what's possible for your business.*
+*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#quote) to talk about what's possible for your business.*
 
 ---
 
@@ -162,7 +162,7 @@ It's the sweet spot between the limitations of a DIY builder and the unnecessary
 
 ---
 
-*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra, starting from $2,000. [Get in touch](/#contact) to talk about your project.*
+*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra, starting from $2,000. [Get in touch](/#quote) to talk about your project.*
 
 ---
 
@@ -263,7 +263,7 @@ If you don't have a website yet — or your current one is [outdated](/blog/how-
 
 ---
 
-*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra that work hand in hand with your Google presence. [Get in touch](/#contact) to talk about what's possible for your business.*
+*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra that work hand in hand with your Google presence. [Get in touch](/#quote) to talk about what's possible for your business.*
 
 ---
 
@@ -344,7 +344,7 @@ If you answered no to two or more of those — your website is probably costing 
 
 ---
 
-*Riley Tech Studio specialises in rebuilding outdated websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#contact) for a no-pressure conversation about what a modern rebuild could do for your business.*
+*Riley Tech Studio specialises in rebuilding outdated websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#quote) for a no-pressure conversation about what a modern rebuild could do for your business.*
 
 ---
 
@@ -450,7 +450,7 @@ Once those protections are in place, the next step is the build itself — here'
 
 ---
 
-*Every project at Riley Tech Studio starts with a clear scope agreement, fair payment terms, and full IP ownership transferred to the client. [Get in touch](/#contact) to talk about your project.*
+*Every project at Riley Tech Studio starts with a clear scope agreement, fair payment terms, and full IP ownership transferred to the client. [Get in touch](/#quote) to talk about your project.*
 
 ---
 
@@ -551,7 +551,7 @@ If you've got an idea that's been sitting in your head — a process you think c
 
 ---
 
-*Riley Tech Studio builds custom apps and software for Australian businesses and founders. [Get in touch](/#contact) to talk through your idea — no technical knowledge required.*
+*Riley Tech Studio builds custom apps and software for Australian businesses and founders. [Get in touch](/#quote) to talk through your idea — no technical knowledge required.*
 
 ---
 
@@ -630,7 +630,7 @@ Not sure which one is right for you? That's exactly the kind of conversation we 
 
 ---
 
-*Riley Tech Studio builds both landing pages and full websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#contact) to talk about what makes sense for your business.*
+*Riley Tech Studio builds both landing pages and full websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#quote) to talk about what makes sense for your business.*
 
 ---
 
@@ -718,7 +718,7 @@ That's a conversation worth having if you're finding that the tools available do
 
 ---
 
-*Riley Tech Studio builds custom web applications and SaaS platforms for Australian businesses and founders. [Get in touch](/#contact) to talk about your idea or your software needs.*
+*Riley Tech Studio builds custom web applications and SaaS platforms for Australian businesses and founders. [Get in touch](/#quote) to talk about your idea or your software needs.*
 
 ---
 
@@ -816,4 +816,4 @@ Build it right the first time.
 
 ---
 
-*Riley Tech Studio builds custom software and web applications for Australian businesses. [Get in touch](/#contact) to discuss your project.*
+*Riley Tech Studio builds custom software and web applications for Australian businesses. [Get in touch](/#quote) to discuss your project.*

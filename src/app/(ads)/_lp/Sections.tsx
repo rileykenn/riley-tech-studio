@@ -12,6 +12,7 @@ import {
   PHONE_TEL,
   RESULTS_CLIENT,
   REVIEWS,
+  SHOW_RESULTS,
   type ClientReview,
   type ClientSlug,
 } from './data';
@@ -45,8 +46,9 @@ function ReviewCard({ review }: { review: ClientReview }) {
 /**
  * One review set large beside the site it is about, two under it, then the
  * rest: a row to swipe on phones, four across on a desktop. Clients already
- * seen higher up the page (the hero's review, the Showcase's first site and the
- * results section) go to the end, so the large quote is always a new voice.
+ * seen higher up the page (the hero's review, the Showcase's first site and, when
+ * it is on the page, the results section) go to the end, so the large quote is
+ * always a new voice.
  * A town can pick the large one itself (`lead`, from the town's reviewLead).
  */
 export function Reviews({
@@ -58,7 +60,7 @@ export function Reviews({
   showcaseFirst: ClientSlug;
   lead?: ClientSlug;
 }) {
-  const seen = [heroReview, showcaseFirst, RESULTS_CLIENT];
+  const seen = SHOW_RESULTS ? [heroReview, showcaseFirst, RESULTS_CLIENT] : [heroReview, showcaseFirst];
   const ordered = [...REVIEWS.filter((r) => !seen.includes(r.slug)), ...REVIEWS.filter((r) => seen.includes(r.slug))];
   const picked = ordered.findIndex((r) => r.slug === leadSlug);
   if (picked > 0) ordered.unshift(...ordered.splice(picked, 1));
@@ -119,6 +121,8 @@ export function Reviews({
 export function Closing({ town }: { town: string }) {
   return (
     <section id="quote" className="on-night bg-night text-on-night" aria-labelledby="quote-title">
+      {/* Old links to /#contact (the old home page's form) land here too: a redirect can't move a #fragment. */}
+      <span id="contact" aria-hidden="true" />
       {/* On phones the form comes straight after the headline; the call and text links follow it. */}
       <div className="wrap grid gap-x-24 gap-y-9 py-[clamp(64px,9vw,128px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:grid-rows-[auto_1fr] lg:gap-y-7">
         <div>

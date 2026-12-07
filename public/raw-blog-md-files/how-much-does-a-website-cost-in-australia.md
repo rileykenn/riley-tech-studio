@@ -84,4 +84,4 @@ It's the sweet spot between the limitations of a DIY builder and the unnecessary
 
 ---
 
-*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra, starting from $2,000. [Get in touch](/#contact) to talk about your project.*
+*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra, starting from $2,000. [Get in touch](/#quote) to talk about your project.*

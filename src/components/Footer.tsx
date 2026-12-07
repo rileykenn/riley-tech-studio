@@ -13,7 +13,7 @@ const footerLinks: { title: string; links: FooterLink[] }[] = [
       { label: 'Work', href: '/work' },
       { label: 'Blog', href: '/blog' },
       { label: 'Process', href: '/about#how-it-works' },
-      { label: 'Contact', href: '/#contact' },
+      { label: 'Contact', href: '/#quote' },
     ],
   },
   {

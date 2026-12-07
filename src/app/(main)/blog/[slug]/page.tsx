@@ -231,7 +231,7 @@ export default async function BlogPostPage({ params }: Props) {
                 Custom software and websites for businesses across the Shoalhaven
                 and Illawarra. Free fixed quote, no obligation.
               </p>
-              <Link href="/#contact" className="btn-primary blog-cta-btn">
+              <Link href="/#quote" className="btn-primary blog-cta-btn">
                 Get My Free Quote
                 <svg
                   width="16"

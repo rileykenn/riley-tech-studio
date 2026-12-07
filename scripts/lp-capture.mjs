@@ -7,7 +7,7 @@
 // Usage: node scripts/lp-capture.mjs <slug> <https url>
 // Uses Google Chrome. Set CHROME_PATH if it is not in the usual Mac place.
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 import sharp from 'sharp';
@@ -47,26 +47,39 @@ async function capture(browser, kind, viewport) {
     });
     // Full chroma keeps small text crisp; the landing page images are re-encoded from this.
     const jpeg = await sharp(png).jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toBuffer();
-    await writeFile(path.join(OUT, `${slug}-${kind}.jpg`), jpeg);
-    return height;
+    return { height, jpeg };
   } finally {
     await page.close();
   }
 }
 
-await mkdir(OUT, { recursive: true });
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--hide-scrollbars'] });
 try {
-  const desktop = await capture(browser, 'desktop', { width: 1440, height: 900, deviceScaleFactor: 1 });
-  const mobile = await capture(browser, 'mobile', {
-    width: 390,
-    height: 844,
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true,
-  });
+  await mkdir(OUT, { recursive: true });
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--hide-scrollbars'] });
+  let desktop, mobile;
+  try {
+    desktop = await capture(browser, 'desktop', { width: 1440, height: 900, deviceScaleFactor: 1 });
+    mobile = await capture(browser, 'mobile', {
+      width: 390,
+      height: 844,
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    });
+  } finally {
+    await browser.close();
+  }
+  // Both are written only once both are taken, and each lands in one step, so a
+  // failure never leaves a new desktop capture beside an old phone one.
+  const file = (kind) => path.join(OUT, `${slug}-${kind}.jpg`);
+  await writeFile(`${file('desktop')}.tmp`, desktop.jpeg);
+  await writeFile(`${file('mobile')}.tmp`, mobile.jpeg);
+  await rename(`${file('desktop')}.tmp`, file('desktop'));
+  await rename(`${file('mobile')}.tmp`, file('mobile'));
   // Heights in CSS px.
-  console.log(JSON.stringify({ slug, desktop, mobile }));
-} finally {
-  await browser.close();
+  console.log(JSON.stringify({ slug, desktop: desktop.height, mobile: mobile.height }));
+} catch (error) {
+  // One line, so the preview settings page can show the reason.
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exit(1);
 }

@@ -95,7 +95,7 @@ export default function Hero() {
                 flexWrap: 'wrap',
               }}
             >
-              <Link href="/#contact" className="btn-primary">
+              <Link href="/#quote" className="btn-primary">
                 Get My Free Quote
               </Link>
               <Link href="/#work" className="hero-work-link">

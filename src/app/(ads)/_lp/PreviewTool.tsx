@@ -129,6 +129,9 @@ export function PreviewTool() {
   );
   const deskBox = useRef<HTMLDivElement>(null);
   const phoneBox = useRef<HTMLDivElement>(null);
+  // The settings as they were when a number field got focus. Each keystroke is worked
+  // out from these, so the half-typed numbers before the last digit change nothing.
+  const typedFrom = useRef<Preview | null>(null);
 
   const c = CLIENTS[slug];
   const draft = drafts[slug];
@@ -136,17 +139,18 @@ export function PreviewTool() {
   const ready = h.desktop !== undefined && h.mobile !== undefined && !missing[slug];
   const changed = (s: ClientSlug) => !same(drafts[s], saved[s]);
   const anyChanged = CLIENT_ORDER.some(changed);
+  const anyUnbuilt = CLIENT_ORDER.some((s) => unbuilt[s]);
   const pageH = pageHeightOf(draft);
   const seconds = scrollSeconds(pageH);
   const src = (kind: Kind) => `/api/dev/lp-previews?slug=${slug}&kind=${kind}&v=${version[slug] ?? 0}`;
 
-  // Leaving with unsaved settings asks first.
+  // Leaving with unsaved settings, or new captures not built into the pictures yet, asks first.
   useEffect(() => {
-    if (!anyChanged) return;
+    if (!anyChanged && !anyUnbuilt) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
-  }, [anyChanged]);
+  }, [anyChanged, anyUnbuilt]);
 
   const choose = (next: ClientSlug) => {
     if (next === slug) return;
@@ -164,9 +168,14 @@ export function PreviewTool() {
     setDrafts((all) => ({ ...all, [slug]: fit(all[slug], known) }));
   };
 
-  /** A capture can finish loading before the page is interactive, when its load event is missed. */
+  /**
+   * A capture can finish loading, or fail to, before the page is interactive, when
+   * its load or error event is missed. A finished image with no width failed.
+   */
   const seen = (img: HTMLImageElement | null) => {
-    if (img?.complete) note(img.dataset.kind as Kind, img);
+    if (!img?.complete) return;
+    if (img.naturalWidth === 0) setMissing((all) => ({ ...all, [slug]: true }));
+    else note(img.dataset.kind as Kind, img);
   };
 
   /** A capture finished loading: note it, and scroll its boxes into view. */
@@ -191,9 +200,12 @@ export function PreviewTool() {
   /** Starts dragging the box named by the element's data-drag. */
   const begin = (e: React.PointerEvent<HTMLElement>) => {
     const kind = e.currentTarget.dataset.drag as Drag;
-    if (!ready || e.button !== 0) return;
+    // Nothing moves while a save or capture is running: its result would replace the edit.
+    if (!ready || busy || e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
+    // Finish any typing first, so the drag starts from the numbers as they now stand.
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
     e.currentTarget.setPointerCapture(e.pointerId);
     const box = kind === 'phone' ? phoneBox.current : deskBox.current;
     drag.current = { kind, y: e.clientY, scroll: box?.scrollTop ?? 0, from: draft, box };
@@ -248,7 +260,9 @@ export function PreviewTool() {
     });
   }
 
-  const canSave = ready && !busy && (changed(slug) || Boolean(unbuilt[slug]));
+  // Always open once the captures are in: captures taken in an earlier visit can be
+  // newer than the pictures, and saving is the only way to rebuild from them.
+  const canSave = ready && !busy;
 
   return (
     <main className="pv">
@@ -261,7 +275,7 @@ export function PreviewTool() {
             (px down the page), then save. Saving rebuilds that site’s pictures in public/lp and writes previews.json.
           </p>
         </div>
-        <a className="pv-open" href="/web-design#work" target="_blank" rel="noopener">
+        <a className="pv-open" href="/#work" target="_blank" rel="noopener">
           Open the landing page
           <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
         </a>
@@ -369,9 +383,18 @@ export function PreviewTool() {
                 hint={f.hint}
                 mark={f.mark}
                 value={draft[f.key]}
-                disabled={!ready}
-                onChange={(n) => setDrafts((all) => ({ ...all, [slug]: typed(f.key, n, all[slug], h) }))}
-                onDone={() => reveal(f.key)}
+                disabled={!ready || busy}
+                onStart={() => {
+                  typedFrom.current = draft;
+                }}
+                onChange={(n) => {
+                  const from = typedFrom.current;
+                  setDrafts((all) => ({ ...all, [slug]: typed(f.key, n, from ?? all[slug], h) }));
+                }}
+                onDone={() => {
+                  typedFrom.current = null;
+                  reveal(f.key);
+                }}
               />
             ))}
           </div>
@@ -482,6 +505,7 @@ function PxField({
   mark,
   value,
   disabled,
+  onStart,
   onChange,
   onDone,
 }: {
@@ -490,6 +514,8 @@ function PxField({
   mark: 'tile' | 'band' | 'phone';
   value: number;
   disabled: boolean;
+  /** Typing is about to start. */
+  onStart: () => void;
   onChange: (n: number) => void;
   /** Typing finished. */
   onDone: () => void;
@@ -511,7 +537,10 @@ function PxField({
         disabled={disabled}
         // While typing, the field shows what was typed; otherwise the setting itself.
         value={text ?? String(value)}
-        onFocus={() => setText(String(value))}
+        onFocus={() => {
+          setText(String(value));
+          onStart();
+        }}
         onChange={(e) => {
           setText(e.target.value);
           const n = Number(e.target.value);

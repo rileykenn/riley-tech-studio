@@ -98,4 +98,4 @@ If you've got an idea that's been sitting in your head — a process you think c
 
 ---
 
-*Riley Tech Studio builds custom apps and software for Australian businesses and founders. [Get in touch](/#contact) to talk through your idea — no technical knowledge required.*
+*Riley Tech Studio builds custom apps and software for Australian businesses and founders. [Get in touch](/#quote) to talk through your idea — no technical knowledge required.*

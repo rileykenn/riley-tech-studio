@@ -1,20 +1,19 @@
 /* eslint-disable @next/next/no-img-element -- these are pre-sized WebP files with their own srcset, so there is nothing for the image optimiser to do */
 import { CalendarCheck, Lightning, PhoneCall, UsersThree } from '@phosphor-icons/react/dist/ssr';
 import { BrowserBar } from './bits';
-import { CLIENTS, pageHeight, RESULTS, RESULTS_ARE_SAMPLES, RESULTS_CLIENT, RESULTS_SOURCE, scrollSeconds, siteLabel } from './data';
+import { CLIENTS, pageHeight, RESULTS, RESULTS_CLIENT, RESULTS_SOURCE, scrollSeconds, SHOW_RESULTS, siteLabel } from './data';
 import { ResultsFigure } from './ResultsFigure';
 
 /** A small picture for each result, in RESULTS order: online bookings, calls, speed on a phone, visitors. */
 const ICONS = [CalendarCheck, PhoneCall, Lightning, UsersThree];
 
-// Sample figures only show while you work on the page (npm run dev), never on the live site.
-const SHOW_FIGURES = !RESULTS_ARE_SAMPLES || process.env.NODE_ENV === 'development';
-
 /**
  * "Doesn't just look good.": one client's site beside what it did for the business,
  * on the page's own paper like the sections around it. Styles: results.css.
+ * Left out of the live site until the real figures are in (SHOW_RESULTS in data.ts).
  */
 export function Transformation() {
+  if (!SHOW_RESULTS) return null;
   const c = CLIENTS[RESULTS_CLIENT];
   const pageH = pageHeight(c.slug);
   const duration = scrollSeconds(pageH);
@@ -65,7 +64,7 @@ export function Transformation() {
                     <span className="res-icon" aria-hidden="true">
                       <Icon size={22} weight="duotone" />
                     </span>
-                    {SHOW_FIGURES && r.value ? (
+                    {r.value ? (
                       <ResultsFigure key={r.value} value={r.value} className="res-fig display" />
                     ) : (
                       // Blank until a real figure is in hand: a slot kept for it, never a made-up number.

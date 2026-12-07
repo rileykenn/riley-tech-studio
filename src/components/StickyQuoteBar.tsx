@@ -46,7 +46,7 @@ export default function StickyQuoteBar() {
       aria-hidden={!visible}
     >
       <Link
-        href="/#contact"
+        href="/#quote"
         className="btn-primary"
         style={{ width: '100%', justifyContent: 'center' }}
         tabIndex={visible ? 0 : -1}

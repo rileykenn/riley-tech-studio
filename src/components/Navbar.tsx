@@ -13,7 +13,7 @@ const navLinks = [
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/#quote' },
 ];
 
 export default function Navbar() {
@@ -125,7 +125,7 @@ export default function Navbar() {
               0499 545 069
             </a>
             <Link
-              href="/#contact"
+              href="/#quote"
               className="nav-cta btn-primary"
               style={{
                 padding: '0.5rem 1.125rem',
@@ -226,7 +226,7 @@ export default function Navbar() {
               Call or text 0499 545 069
             </motion.a>
             <motion.a
-              href="/#contact"
+              href="/#quote"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}

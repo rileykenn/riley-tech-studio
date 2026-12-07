@@ -11,7 +11,7 @@
 //
 // Every number is CSS px down the page: the desktop page is 1440 wide, the phone page 390.
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -33,9 +33,14 @@ class SettingsError extends Error {}
 // Quality 75 keeps the pictures sharp at the size the page shows them, without making them heavy.
 const webp = (image) => image.webp({ quality: 75, effort: 6 }).toBuffer();
 
-async function size(file, slug) {
+/**
+ * Reads a capture once, so every cut comes from the same picture even if a new
+ * capture lands part way through.
+ */
+async function load(file, slug) {
   try {
-    return await sharp(file).metadata();
+    const data = await readFile(file);
+    return { data, ...(await sharp(data).metadata()) };
   } catch {
     throw new SettingsError(`No capture for ${slug} yet (${path.relative(ROOT, file)}). Capture the live site first.`);
   }
@@ -43,10 +48,8 @@ async function size(file, slug) {
 
 /** Builds and writes one client's images. Returns the 900-wide page image's height. */
 async function build(slug, s) {
-  const desktopFile = path.join(CAPTURES, `${slug}-desktop.jpg`);
-  const mobileFile = path.join(CAPTURES, `${slug}-mobile.jpg`);
-  const desktop = await size(desktopFile, slug);
-  const mobile = await size(mobileFile, slug);
+  const desktop = await load(path.join(CAPTURES, `${slug}-desktop.jpg`), slug);
+  const mobile = await load(path.join(CAPTURES, `${slug}-mobile.jpg`), slug);
   if (desktop.width !== DESKTOP.width || mobile.width !== PHONE.width * PHONE.scale) {
     throw new SettingsError(`The captures for ${slug} are the wrong width. Capture the live site again.`);
   }
@@ -72,21 +75,21 @@ async function build(slug, s) {
   const files = {};
   for (const w of TILE_WIDTHS) {
     files[`${slug}-tile-${w}.webp`] = await webp(
-      sharp(desktopFile)
+      sharp(desktop.data)
         .extract({ left: 0, top: s.tile, width: DESKTOP.width, height: DESKTOP.screen })
         .resize(w, Math.round((w * DESKTOP.screen) / DESKTOP.width)),
     );
   }
   for (const w of PAGE_WIDTHS) {
     files[`${slug}-page-${w}.webp`] = await webp(
-      sharp(desktopFile)
+      sharp(desktop.data)
         .extract({ left: 0, top: s.pageStart, width: DESKTOP.width, height: span })
         // Height worked out the same way as pageHeight() in data.ts, so the page's width and height attributes match.
         .resize(w, Math.round((span * w) / DESKTOP.width), { fit: 'fill' }),
     );
   }
   files[`${slug}-phone.webp`] = await webp(
-    sharp(mobileFile)
+    sharp(mobile.data)
       .extract({
         left: 0,
         top: s.phone * PHONE.scale,
@@ -113,9 +116,11 @@ try {
     const next = { tile, pageStart, pageEnd, phone };
     const pageH = await build(slug, next);
     // Saved only once the images are built, so the settings always match what the page shows.
+    // Written to a spare file and swapped in, so previews.json is never half written.
     const settings = await readSettings();
     settings[slug] = next;
-    await writeFile(SETTINGS, JSON.stringify(settings, null, 2) + '\n');
+    await writeFile(`${SETTINGS}.tmp`, JSON.stringify(settings, null, 2) + '\n');
+    await rename(`${SETTINGS}.tmp`, SETTINGS);
     console.log(JSON.stringify({ slug, pageH, ...next }));
   } else {
     const settings = await readSettings();

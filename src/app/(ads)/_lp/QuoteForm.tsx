@@ -11,6 +11,7 @@ import {
   NEW_WEBSITE,
   PHONE_DISPLAY,
   PHONE_SMS,
+  PHONE_SMS_AFTER_MESSAGE,
   PHONE_TEL,
   reviewForBusiness,
 } from './data';
@@ -31,10 +32,13 @@ const FIELD_ORDER: FieldKey[] = ['company', 'name', 'email', 'phone', 'notes'];
 export function QuoteForm({
   town,
   where,
+  onNeedChange,
   onSent,
 }: {
   town: string;
   where: 'panel' | 'page';
+  /** Called with the answer to "How can I help?" each time it is picked. */
+  onNeedChange?: (need: string) => void;
   /** Called once the request has been stored. */
   onSent?: () => void;
 }) {
@@ -57,9 +61,11 @@ export function QuoteForm({
   const startedAt = useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const hasMoved = useRef(false);
+  const counted = useRef(new Set<number>());
 
+  // When the form appeared, on the same clock as an event's timeStamp.
   useEffect(() => {
-    startedAt.current = Date.now();
+    startedAt.current = performance.now();
   }, []);
 
   // Move focus to the new question so keyboard and screen-reader users follow
@@ -74,8 +80,11 @@ export function QuoteForm({
 
   const go = (next: number) => {
     hasMoved.current = true;
-    // Count a step the first time it is reached going forward, not on the way back.
-    if (next > step && next < 3) trackEvent('lp_quote_step', { step: next + 1, where });
+    // Count a step the first time it is reached, not again after going back.
+    if (next > step && next < 3 && !counted.current.has(next)) {
+      counted.current.add(next);
+      trackEvent('lp_quote_step', { step: next + 1, where });
+    }
     setStep(next);
   };
 
@@ -133,7 +142,7 @@ export function QuoteForm({
           lp_ref: trap,
           page: window.location.pathname,
           attribution: readAttribution(),
-          elapsedMs: Date.now() - startedAt.current,
+          elapsedMs: Math.round(e.timeStamp - startedAt.current),
           test: new URLSearchParams(window.location.search).has('lead_test'),
         }),
         // A stalled connection gives up after 20 seconds and says so, instead of sitting on "Sending".
@@ -189,7 +198,12 @@ export function QuoteForm({
             <Phone size={20} weight="fill" aria-hidden="true" />
             Call {PHONE_DISPLAY}
           </a>
-          <a href={PHONE_SMS} className="call-link" data-track="text" data-where={`${where}-sent`}>
+          <a
+            href={demo ? PHONE_SMS : PHONE_SMS_AFTER_MESSAGE}
+            className="call-link"
+            data-track="text"
+            data-where={`${where}-sent`}
+          >
             <ChatCircleText size={20} weight="fill" aria-hidden="true" />
             Send a text
           </a>
@@ -226,7 +240,13 @@ export function QuoteForm({
                 className="option"
                 aria-pressed={need === option}
                 onClick={() => {
+                  // A different answer asks different things, so errors from the last one go.
+                  if (option !== need) {
+                    setErrors({});
+                    setFailed(false);
+                  }
                   setNeed(option);
+                  onNeedChange?.(option);
                   go(1);
                 }}
               >
@@ -278,6 +298,7 @@ export function QuoteForm({
                   type="text"
                   autoComplete="organization"
                   enterKeyHint="next"
+                  maxLength={120}
                   required
                   value={company}
                   onChange={edit('company', setCompany)}
@@ -299,6 +320,7 @@ export function QuoteForm({
                   type="text"
                   autoComplete="name"
                   enterKeyHint="next"
+                  maxLength={120}
                   required
                   value={name}
                   onChange={edit('name', setName)}
@@ -324,6 +346,7 @@ export function QuoteForm({
                   autoComplete="email"
                   autoCapitalize="off"
                   enterKeyHint="next"
+                  maxLength={320}
                   required
                   value={email}
                   onChange={edit('email', setEmail)}
@@ -346,6 +369,7 @@ export function QuoteForm({
                   inputMode="tel"
                   autoComplete="tel"
                   enterKeyHint="next"
+                  maxLength={40}
                   required
                   value={phone}
                   onChange={edit('phone', setPhone)}
@@ -369,6 +393,7 @@ export function QuoteForm({
                 id={`${id}-notes`}
                 name="notes"
                 rows={3}
+                maxLength={2000}
                 required={general}
                 value={notes}
                 onChange={(e) => {

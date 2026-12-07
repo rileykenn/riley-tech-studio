@@ -103,4 +103,4 @@ Once those protections are in place, the next step is the build itself — here'
 
 ---
 
-*Every project at Riley Tech Studio starts with a clear scope agreement, fair payment terms, and full IP ownership transferred to the client. [Get in touch](/#contact) to talk about your project.*
+*Every project at Riley Tech Studio starts with a clear scope agreement, fair payment terms, and full IP ownership transferred to the client. [Get in touch](/#quote) to talk about your project.*

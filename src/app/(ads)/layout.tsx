@@ -30,6 +30,22 @@ export const metadata: Metadata = {
 
 const TAG_ID = ADS_ID || GA4_ID;
 
+// There is no cookie banner, so for visitors in the EEA, the UK and Switzerland
+// Google's consent defaults are denied: the tag then runs for them without ad
+// cookies or identifiers, as Google's EU user consent policy expects. Nobody
+// else is affected.
+const CONSENT_DENIED_REGIONS = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT',
+  'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+];
+const CONSENT_DEFAULTS = JSON.stringify({
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  region: CONSENT_DENIED_REGIONS,
+});
+
 export default function AdsLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-AU" className={mona.variable}>
@@ -40,7 +56,7 @@ export default function AdsLayout({ children }: Readonly<{ children: React.React
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${TAG_ID}`} strategy="afterInteractive" />
             <Script id="gtag-init" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',${CONSENT_DEFAULTS});gtag('js',new Date());${
                 ADS_ID ? `gtag('config','${ADS_ID}',{allow_enhanced_conversions:true});` : ''
               }${GA4_ID ? `gtag('config','${GA4_ID}');` : ''}`}
             </Script>

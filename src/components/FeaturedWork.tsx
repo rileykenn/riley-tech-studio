@@ -317,7 +317,7 @@ export default function FeaturedWork() {
           >
             Want something like this for your club?{' '}
             <a
-              href="/#contact"
+              href="/#quote"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',

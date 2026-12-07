@@ -49,7 +49,7 @@ export default function WannaSeeMore() {
           <a href="/work" className="btn-primary">
             See more work
           </a>
-          <a href="/#contact" className="btn-secondary">
+          <a href="/#quote" className="btn-secondary">
             Contact me now
           </a>
         </div>

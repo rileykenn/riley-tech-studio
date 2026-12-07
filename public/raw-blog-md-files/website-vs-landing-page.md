@@ -76,4 +76,4 @@ Not sure which one is right for you? That's exactly the kind of conversation we 
 
 ---
 
-*Riley Tech Studio builds both landing pages and full websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#contact) to talk about what makes sense for your business.*
+*Riley Tech Studio builds both landing pages and full websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#quote) to talk about what makes sense for your business.*

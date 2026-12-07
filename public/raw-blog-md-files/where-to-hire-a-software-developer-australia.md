@@ -95,4 +95,4 @@ Build it right the first time.
 
 ---
 
-*Riley Tech Studio builds custom software and web applications for Australian businesses. [Get in touch](/#contact) to discuss your project.*
+*Riley Tech Studio builds custom software and web applications for Australian businesses. [Get in touch](/#quote) to discuss your project.*

@@ -78,4 +78,4 @@ If you answered no to two or more of those — your website is probably costing 
 
 ---
 
-*Riley Tech Studio specialises in rebuilding outdated websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#contact) for a no-pressure conversation about what a modern rebuild could do for your business.*
+*Riley Tech Studio specialises in rebuilding outdated websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#quote) for a no-pressure conversation about what a modern rebuild could do for your business.*

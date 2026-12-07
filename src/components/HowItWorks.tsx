@@ -103,7 +103,7 @@ export default function HowItWorks() {
           transition={{ duration: 0.6, delay: 0.2 }}
           style={{ marginTop: '3rem' }}
         >
-          <Link href="/#contact" className="btn-primary">
+          <Link href="/#quote" className="btn-primary">
             Get My Free Quote
           </Link>
         </motion.div>

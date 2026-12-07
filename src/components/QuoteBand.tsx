@@ -35,7 +35,7 @@ export default function QuoteBand() {
         >
           Want something like this for your business?
         </p>
-        <Link href="/#contact" className="btn-primary">
+        <Link href="/#quote" className="btn-primary">
           Get My Free Quote
         </Link>
       </div>

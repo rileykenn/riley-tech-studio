@@ -85,4 +85,4 @@ That's a conversation worth having if you're finding that the tools available do
 
 ---
 
-*Riley Tech Studio builds custom web applications and SaaS platforms for Australian businesses and founders. [Get in touch](/#contact) to talk about your idea or your software needs.*
+*Riley Tech Studio builds custom web applications and SaaS platforms for Australian businesses and founders. [Get in touch](/#quote) to talk about your idea or your software needs.*

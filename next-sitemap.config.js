@@ -35,8 +35,9 @@ module.exports = {
   siteUrl: 'https://www.rileytechstudio.com.au',
   generateRobotsTxt: true,
   sitemapSize: 5000,
-  // /web-design and its town versions are paid-traffic landing pages (noindex), so they stay out of the sitemap.
-  exclude: ['/icon.png', '/web-design', '/web-design/*'],
+  // The town versions of the landing page (/web-design/<town>) are paid traffic only (noindex), so they
+  // stay out of the sitemap. The home page is the landing page itself and stays in. Share pictures are not pages.
+  exclude: ['/icon.png', '/web-design', '/web-design/*', '/opengraph-image*'],
   transform: async (config, loc) => {
     let lastmod = BUILD_TIME;
     const blogMatch = loc.match(/^\/blog\/([^/]+)$/);

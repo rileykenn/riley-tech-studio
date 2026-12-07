@@ -102,7 +102,7 @@ export function ResultsFigure({ value, className = '' }: { value: string; classN
         const start = performance.now();
         const tick = (now: number) => {
           const t = Math.min(1, (now - start) / RUN_MS);
-          // Pausing the moving pictures part way through settles it on the real figure.
+          // Turning on reduced motion part way through settles it on the real figure.
           if (t === 1 || keepStill()) return settle();
           setCount(parts.target * (1 - (1 - t) ** 3));
           frame = requestAnimationFrame(tick);

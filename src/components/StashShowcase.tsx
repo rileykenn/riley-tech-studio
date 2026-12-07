@@ -288,7 +288,7 @@ export default function StashShowcase() {
                   >
                     Got an app idea of your own?{' '}
                     <a
-                      href="/#contact"
+                      href="/#quote"
                       className="stash-cta"
                       style={{
                         display: 'inline-flex',

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ABN, clientsNear, EMAIL, RESULTS_CLIENT, type Town } from './data';
+import { ABN, clientsNear, EMAIL, RESULTS_CLIENT, SHOW_RESULTS, type Town } from './data';
 import { Header, Hero } from './Hero';
 import { QuoteDialog } from './QuoteDialog';
 import { Compare } from './Compare';
@@ -65,10 +65,11 @@ function landingSchema(town: Town, path: string) {
 
 export function LandingPage({ town, path }: { town: Town; path: string }) {
   const order = clientsNear(town);
-  // The results section straight after the Showcase shows RESULTS_CLIENT's site,
-  // so the Showcase opens on another nearby client (never the hero's review either).
+  // When the results section is on the page, it shows RESULTS_CLIENT's site straight
+  // after the Showcase, so the Showcase opens on another nearby client (never the
+  // hero's review either).
   const showcaseFirst =
-    town.showcaseFirst === RESULTS_CLIENT
+    SHOW_RESULTS && town.showcaseFirst === RESULTS_CLIENT
       ? (order.find((s) => s !== RESULTS_CLIENT && s !== town.heroReview) ?? town.showcaseFirst)
       : town.showcaseFirst;
 

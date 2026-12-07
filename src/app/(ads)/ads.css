@@ -1,4 +1,4 @@
-/* Riley Tech Studio: Google Ads landing page (/web-design).
+/* Riley Tech Studio: the landing page (the home page, and its town versions at /web-design/<town>).
    Its own look, separate from the rest of the site on purpose:
    light paper ground, near-black ink, one blue (the RTS logo blue), Mona Sans throughout
    (condensed and heavy for headlines). Interface corners are square, like the
@@ -636,9 +636,6 @@
     .browser-view img.is-scrolling {
       animation: page-scroll var(--dur, 30s) ease-in-out 1.2s infinite alternate;
     }
-    .browser:hover .browser-view img.is-scrolling {
-      animation-play-state: paused;
-    }
   }
   @keyframes page-scroll {
     0%,
@@ -1085,7 +1082,8 @@
     outline: 3px solid var(--color-blue);
     outline-offset: 0;
   }
-  .field input[aria-invalid="true"] {
+  .field input[aria-invalid="true"],
+  .field textarea[aria-invalid="true"] {
     border-color: var(--color-error);
     box-shadow: inset 0 0 0 1px var(--color-error);
   }
@@ -1212,7 +1210,8 @@
       background: #1a66ff;
     }
   }
-  .on-night .field input[aria-invalid="true"] {
+  .on-night .field input[aria-invalid="true"],
+  .on-night .field textarea[aria-invalid="true"] {
     border-color: var(--color-error-night);
     box-shadow: inset 0 0 0 2px var(--color-error-night);
   }

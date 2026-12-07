@@ -13,6 +13,8 @@ import PREVIEW_SETTINGS from './previews.json';
 export const PHONE_DISPLAY = '0499 545 069';
 export const PHONE_TEL = 'tel:+61499545069';
 export const PHONE_SMS = 'sms:+61499545069?&body=' + encodeURIComponent('Hi Riley, I’d like a free demo for my business.');
+/** The text link on the "sent" screen after a software or general enquiry, which asked for no demo. */
+export const PHONE_SMS_AFTER_MESSAGE = 'sms:+61499545069?&body=' + encodeURIComponent('Hi Riley, I just sent you a message from your website.');
 export const EMAIL = 'contactrileykennedy@gmail.com';
 export const ABN = '82 944 887 387';
 export const CTA_LABEL = 'Get free demo site now';
@@ -242,8 +244,6 @@ export const siteLabel = (c: Client): string =>
 /** "Trade, Nowra": the small second line under a client's name. A concept says so: "Concept, Vincentia". */
 export const tagLine = (c: Client): string => `${c.concept ? 'Concept' : c.tag}, ${c.place}`;
 
-/** "Nowra": where a client is, for the desktop list. A concept says so: "Concept, Vincentia". */
-
 /**
  * Who a review is from, with where they are: "East Coast Pipe & Civil, Nowra".
  * Left alone when the name already says it ("Stone Grill Huskisson").
@@ -442,11 +442,14 @@ export const RESULTS_CLIENT: ClientSlug = 'stonegrill';
 
 /**
  * The figures below are SAMPLES, made up so you can see the layout. While this
- * is true they only show on your own computer (npm run dev): the live site shows
- * empty slots instead, so a made-up number never reaches a visitor. Put the real
- * figures in, then set this to false.
+ * is true the whole results section only shows on your own computer (npm run dev).
+ * The live site leaves it out, so it never shows a made-up number or credits
+ * figures that don't exist yet. Put the real figures in, then set this to false.
  */
 export const RESULTS_ARE_SAMPLES = true;
+
+/** Whether the results section is on the page: real figures, or npm run dev. */
+export const SHOW_RESULTS = !RESULTS_ARE_SAMPLES || process.env.NODE_ENV === 'development';
 
 export const RESULTS: Result[] = [
   {

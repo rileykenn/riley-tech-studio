@@ -24,11 +24,8 @@ export function Stars({ size = 18 }: { size?: number }) {
   );
 }
 
-/**
- * The top of a browser window, showing the address the site really lives at.
- * Anything passed in sits at the right-hand end, like a browser's own buttons.
- */
-export function BrowserBar({ url, children }: { url: string; children?: React.ReactNode }) {
+/** The top of a browser window, showing the address the site really lives at. */
+export function BrowserBar({ url }: { url: string }) {
   return (
     <div className="browser-bar">
       <i />
@@ -38,7 +35,6 @@ export function BrowserBar({ url, children }: { url: string; children?: React.Re
         <LockSimple size={11} weight="fill" aria-hidden="true" />
         <span>{siteDomain(url)}</span>
       </span>
-      {children}
     </div>
   );
 }

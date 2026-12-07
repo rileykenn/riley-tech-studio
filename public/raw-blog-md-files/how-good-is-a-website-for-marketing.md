@@ -64,4 +64,4 @@ If your current website isn't doing that for you, it might be time for a convers
 
 ---
 
-*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#contact) to talk about what's possible for your business.*
+*Riley Tech Studio builds fast, modern websites for businesses across the Shoalhaven and Illawarra. [Get in touch](/#quote) to talk about what's possible for your business.*
