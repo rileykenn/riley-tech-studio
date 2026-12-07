@@ -8,6 +8,9 @@
 //   NEXT_PUBLIC_GA4_ID                 e.g. G-XXXXXXX      (optional, Google Analytics)
 import { track as vercelTrack } from '@vercel/analytics';
 
+// The Google tag from the Google Ads account (Tools > Google tag). Not a secret:
+// it is in every page's source anyway. An env var can replace it.
+export const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || 'GTM-T33TSZ42';
 export const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? '';
 export const ADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? '';
 export const ADS_CALL_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL ?? '';

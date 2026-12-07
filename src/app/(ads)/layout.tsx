@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Mona_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
-import { ADS_ID, GA4_ID } from './_lp/track';
+import { ADS_ID, GA4_ID, GOOGLE_TAG_ID } from './_lp/track';
 import './ads.css';
 
 // The Google Ads landing page has its own root layout so it can look and load
@@ -52,14 +52,21 @@ export default function AdsLayout({ children }: Readonly<{ children: React.React
       <body>
         {children}
         <Analytics />
-        {TAG_ID ? (
+        {GOOGLE_TAG_ID || TAG_ID ? (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${TAG_ID}`} strategy="afterInteractive" />
+            {/* Consent defaults have to be queued before the tag loads, so this goes first. */}
             <Script id="gtag-init" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',${CONSENT_DEFAULTS});gtag('js',new Date());${
                 ADS_ID ? `gtag('config','${ADS_ID}',{allow_enhanced_conversions:true});` : ''
               }${GA4_ID ? `gtag('config','${GA4_ID}');` : ''}`}
             </Script>
+            {/* The Google tag, exactly as the Google Ads account gives it (gtm.js + gtag('js')). */}
+            {GOOGLE_TAG_ID ? (
+              <Script src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} strategy="afterInteractive" />
+            ) : null}
+            {TAG_ID ? (
+              <Script src={`https://www.googletagmanager.com/gtag/js?id=${TAG_ID}`} strategy="afterInteractive" />
+            ) : null}
           </>
         ) : null}
       </body>
